@@ -60,8 +60,10 @@
                         class="caret"></b> </a>
                         <ul class="dropdown-menu">
                             <li><a href="../docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="../docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="../docs/accessibility.html">Accessibility</a></li>
                             <li><a href="../docs/wiki-articles.html">Wiki Articles</a></li>
-                            <li><a href="../docs/api/stagexl.html" target="_blank">API Reference</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                             <li><a href="../docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                             <li><a href="../docs/transitions.html">Transition Functions</a></li>
                         </ul>
@@ -80,91 +82,15 @@
             </div>
         </div>
     </div>
-    <div class="container">
-        <h1>Performance (Flash Version)</h1>
-        <p> This benchmark tests how many frames per second the browser is able to draw for a given number of
-            flags. You can increase the number of flags to see the effect on the frame rate. A modern desktop 
-            computer should be able to draw at least 20.000 flags (with WebGL) at a smooth frame rate of 60 fps. 
-            This benchmark depends on four important factors: The performance of your GPU for the draw 
-            calls, the performance of your CPU for the animation, the JavaScript code compiled by dart2js and 
-            last but not least the browser you are using.</p>
-            <p>Compare the benchmark numbers with the <a href="performance.html">HTML5 Version</a>.</p>
-        <br />
-        <div class="tabbable">
-            <ul class="nav nav-tabs">
-                <li class="active"><a href="#demoShow" data-toggle="tab"><strong>Demo (Flash)</strong></a></li>
-            </ul>
-
-            <div class="tab-content">
-                <div class="tab-pane active" id="demoShow">
-                    <div class="row">
-                        <div class="span2">
-                            <button id="minus100" class="btn btn-large btn-block btn-primary"><i class="icon-minus icon-white"></i> 100</button>
-                        </div>
-                        <div class="span2">
-                            <button id="plus100" class="btn btn-large btn-block btn-primary"><i class="icon-plus icon-white"></i> 100</button>
-                        </div>
-                        <div class="offset4 span2">
-                            <div class="alert alert-info" id="flagCounter">Flags: 0</div>
-                        </div>
-                        <div class="span2">
-                            <div class="alert alert-success" id="fpsMeter">fps: 0.0</div>
-                        </div>
-                    </div>
-
-                    <div id="perfDemo">
-                        <h1>Performance Demo</h1>
-                        <p>
-                            <a href="http://www.adobe.com/go/getflashplayer">
-                                <img src="http://www.adobe.com/images/shared/download_buttons/get_flash_player.gif" alt="Get Adobe Flash player" />
-                            </a>
-                        </p>
-                    </div>
-                    <hr />
-                    Credits for this beautiful flags to: <a href="http://www.icondrawer.com" target="_blank">www.IconDrawer.com</a>.
-                </div>
-            </div>
-        </div>
-    </div>
+    <main class="container">
+        <h1>Flash performance demo archive</h1>
+        <p>This benchmark originally ran in Adobe Flash Player. Try the
+        <a href="performance.html">StageXL performance demo</a> to test current browsers.</p>
+        <p><a href="flash/FlashPerformanceDemo.swf" download>Download the archived SWF</a></p>
+    </main>
 
     <script type="text/javascript" src="../assets/js/jquery-1.9.1.min.js"></script>
     <script type="text/javascript" src="../assets/js/bootstrap.min.js"></script>
-
-    <script type="text/javascript" src="../assets/js/swfobject.js"></script>
-    <script type="text/javascript">
-
-        function setFps(value)
-        {
-            $("#fpsMeter").text("fps: " + value);
-        }
-
-        function setFlags(value)
-        {
-            $("#flagCounter").text("Flags: " + value);
-        }
-
-        var flashvars = {};
-
-        var params = {
-            allowScriptAccess: "always",
-            allowFullScreen: "true"
-        };
-
-        var attributes = {
-            id: "perfDemo"
-        };
-
-        swfobject.embedSWF("flash/FlashPerformanceDemo.swf", "perfDemo", "940", "500", "9.0.115", "flash/expressInstall.swf", flashvars, params, attributes);
-
-        $("#minus100").on('click', function() {
-            swfobject.getObjectById("perfDemo").removeFlags(100);
-        });
-
-        $("#plus100").on('click', function() {
-            swfobject.getObjectById("perfDemo").addFlags(100);
-        });
-
-    </script>
 
 </body>
 </html>

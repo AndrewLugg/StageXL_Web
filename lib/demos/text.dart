@@ -1,18 +1,22 @@
-part of stagexl_demos;
+part of '../stagexl_demos.dart';
 
 class TextDemo extends DisplayObjectContainer {
-
   final String text =
-'Filet mignon leberkas pig pork chop biltong, short loin strip steak turkey brisket '
-'venison. Pastrami venison pancetta, leberkas pork chop chicken prosciutto beef ribs '
-'bresaola kielbasa swine biltong capicola. Hamburger beef ribs ball tip drumstick salami '
-'pig. Capicola pork loin shank, salami chicken hamburger tail. Sirloin spare ribs '
-'ground round cow strip steak prosciutto swine bacon corned beef.';
+      'Filet mignon leberkas pig pork chop biltong, short loin strip steak turkey brisket '
+      'venison. Pastrami venison pancetta, leberkas pork chop chicken prosciutto beef ribs '
+      'bresaola kielbasa swine biltong capicola. Hamburger beef ribs ball tip drumstick salami '
+      'pig. Capicola pork loin shank, salami chicken hamburger tail. Sirloin spare ribs '
+      'ground round cow strip steak prosciutto swine bacon corned beef.';
 
   TextDemo() {
-
-    var textField1 = new TextField();
-    var textFormat1 = new TextFormat('Helvetica,Arial', 14, Color.Green, bold:true, italic:true);
+    var textField1 = TextField();
+    var textFormat1 = TextFormat(
+      'Helvetica,Arial',
+      14,
+      Color.Green,
+      bold: true,
+      italic: true,
+    );
     textField1.defaultTextFormat = textFormat1;
     textField1.text = text;
     textField1.x = 10;
@@ -23,8 +27,8 @@ class TextDemo extends DisplayObjectContainer {
 
     //------------------------------------------------------------------
 
-    var textField2 = new TextField();
-    var textFormat2 = new TextFormat('Helvetica,Arial', 16, Color.Red);
+    var textField2 = TextField();
+    var textFormat2 = TextFormat('Helvetica,Arial', 16, Color.Red);
     textField2.defaultTextFormat = textFormat2;
     textField2.text = text;
     textField2.x = 10;
@@ -36,8 +40,13 @@ class TextDemo extends DisplayObjectContainer {
 
     //------------------------------------------------------------------
 
-    var textField3 = new TextField();
-    var textFormat3 = new TextFormat('Helvetica,Arial', 16, Color.Blue, align:TextFormatAlign.RIGHT);
+    var textField3 = TextField();
+    var textFormat3 = TextFormat(
+      'Helvetica,Arial',
+      16,
+      Color.Blue,
+      align: TextFormatAlign.RIGHT,
+    );
     textField3.defaultTextFormat = textFormat3;
     textField3.text = text;
     textField3.x = 300;
@@ -49,8 +58,13 @@ class TextDemo extends DisplayObjectContainer {
 
     //------------------------------------------------------------------
 
-    var textField4 = new TextField();
-    var textFormat4 = new TextFormat('Caesar Dressing', 30, Color.Black, align:TextFormatAlign.CENTER);
+    var textField4 = TextField();
+    var textFormat4 = TextFormat(
+      'Caesar Dressing',
+      30,
+      Color.Black,
+      align: TextFormatAlign.CENTER,
+    );
     textField4.defaultTextFormat = textFormat4;
     textField4.text = text;
     textField4.x = 590;

@@ -62,8 +62,10 @@
                         class="caret"></b> </a>
                         <ul class="dropdown-menu">
                             <li><a href="../docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="../docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="../docs/accessibility.html">Accessibility</a></li>
                             <li><a href="../docs/wiki-articles.html">Wiki Articles</a></li>
-                            <li><a href="../docs/api/stagexl.html" target="_blank">API Reference</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                             <li><a href="../docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                             <li><a href="../docs/transitions.html">Transition Functions</a></li>
                         </ul>
@@ -92,14 +94,14 @@
             the render performance in some browsers. The demo below shows the texture atlas on the left and
             a small animation on the right using the assets from the texture atlas.</p>
         Visit the Texture Packer homepage for more information:
-        <a href="http://www.codeandweb.com/texturepacker" target="_blank">Texture Packer</a>
+        <a href="https://www.codeandweb.com/texturepacker" target="_blank">Texture Packer</a>
         <br />
         <br />
         <div class="tabbable">
             <ul class="nav nav-tabs">
                 <li class="active"><a href="#demoShow" data-toggle="tab"><strong>Demo</strong></a></li>
-                <li><a href="#sourceMain" data-toggle="tab">main.dart</a></li>
-                <li><a href="#sourceDemo" data-toggle="tab">texture_packer_demo.dart</a></li>
+                <li><a href="#sourceMain" data-toggle="tab">Setup</a></li>
+                <li><a href="#sourceDemo" data-toggle="tab">texture_packer.dart</a></li>
             </ul>
 
             <div class="tab-content">
@@ -108,85 +110,11 @@
                     </canvas>
                 </div>
                 <div class="tab-pane" id="sourceMain">
-                  <pre class="prettyprint lang-dart" style="border:1px solid #ccc; padding: 10px 10px 10px 10px;">
-library demo;
-
-import &apos;dart:math&apos;;
-import &apos;dart:html&apos; as html;
-import &apos;package:stagexl/stagexl.dart&apos;;
-
-part &apos;texture_packer_demo.dart&apos;;
-
-Stage stage = new Stage(html.querySelector(&apos;#stage&apos;), webGL: true);
-RenderLoop renderLoop = new RenderLoop();
-ResourceManager resourceManager = new ResourceManager();
-
-void main() {
-
-  renderLoop.addStage(stage);
-  
-  resourceManager = new ResourceManager()
-    ..addTextureAtlas(&apos;levelUp&apos;, &apos;images/LevelupTextureAtlas.json&apos;, TextureAtlasFormat.JSONARRAY);
-  
-  resourceManager.load()
-    .then((_) =&gt; stage.addChild(new TexturePackerDemo()))
-    .catchError((e) =&gt; print(e));
-}
-</pre>
+                  <pre class="prettyprint lang-dart" data-dart-source="web/stagexl_runtimes.dart"></pre>
+                    <pre class="prettyprint lang-dart" data-dart-source="lib/stagexl_runtimes.dart"></pre>
                 </div>
                 <div class="tab-pane" id="sourceDemo">
-                  <pre class="prettyprint lang-dart" style="border:1px solid #ccc; padding: 10px 10px 10px 10px;">
-part of demo;
-
-class TexturePackerDemo extends DisplayObjectContainer {
-
-  TextureAtlas _textureAtlas;
-
-  TexturePackerDemo() {
-
-    _textureAtlas = resourceManager.getTextureAtlas(&apos;levelUp&apos;);
-    _showLevelupAnimation();
-
-    BitmapData.load(&apos;images/LevelupTextureAtlas.png&apos;).then((bitmapData) {
-      Bitmap bitmap = new Bitmap(bitmapData);
-      bitmap.x = 70;
-      bitmap.y = 40;
-      addChild(bitmap);
-    });
-  }
-
-  _showLevelupAnimation() {
-
-    for(int i = 0, offset = 330; i &lt; 7; i++) {
-
-      var bitmapData = _textureAtlas.getBitmapData(&apos;LevelUp${i}&apos;);
-      var bitmap = new Bitmap(bitmapData)
-        ..pivotX = bitmapData.width / 2
-        ..pivotY = bitmapData.height / 2
-        ..x = offset + bitmapData.width / 2
-        ..y = 150
-        ..scaleX = 0.0
-        ..scaleY = 0.0
-        ..addTo(this);
-
-      stage.juggler.tween(bitmap, 2.0, TransitionFunction.easeOutElastic)
-        ..animate.scaleX.to(1.0)
-        ..animate.scaleY.to(1.0)
-        ..delay = i * 0.05;
-
-      stage.juggler.tween(bitmap, 0.4, TransitionFunction.linear)
-        ..animate.scaleX.to(0.0)
-        ..animate.scaleY.to(0.0)
-        ..delay = 2.0
-        ..onComplete = () =&gt; bitmap.removeFromParent();
-
-      offset = offset + 5 + bitmapData.width;
-    }
-
-    stage.juggler.delayCall(() =&gt; _showLevelupAnimation(), 3.0);
-  }
-}
-</pre>
+                  <pre class="prettyprint lang-dart" data-dart-source="lib/runtimes/texture_packer.dart"></pre>
                 </div>
             </div>
         </div>
@@ -195,7 +123,9 @@ class TexturePackerDemo extends DisplayObjectContainer {
     <script type="text/javascript" src="../assets/js/jquery-1.9.1.min.js"></script>
     <script type="text/javascript" src="../assets/js/bootstrap.min.js"></script>
     
-    <script type="application/dart" src="../stagexl_runtimes.dart"></script>
-    <script type="text/javascript" src="../assets/js/dart.js"></script>
+    <script type="module">
+        import { runDart } from '../dart-loader.mjs';
+        runDart('stagexl_runtimes');
+    </script>
 </body>
 </html>

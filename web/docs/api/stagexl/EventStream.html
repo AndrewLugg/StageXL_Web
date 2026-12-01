@@ -316,12 +316,12 @@ class EventStream&lt;T extends Event&gt; extends Stream&lt;T&gt; {
 </div>
 <h3>Extends</h3>
 <p>
-<span class="type-box"><span class="icon-class"></span><a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream&lt;T&gt;</a></span>&nbsp;&gt;&nbsp;<span class="type-box"><span class="icon-class"></span><strong>EventStream&lt;T&gt;</strong></span></p>
+<span class="type-box"><span class="icon-class"></span><a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream&lt;T&gt;</a></span>&nbsp;&gt;&nbsp;<span class="type-box"><span class="icon-class"></span><strong>EventStream&lt;T&gt;</strong></span></p>
 <div>
 <h3>Properties</h3>
 <div class="field"><h4 id="eventType">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/String.html" ref="external">String</a>         <strong>eventType</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/String.html" ref="external">String</a>         <strong>eventType</strong> <a class="anchor-link"
             href="#eventType"
             title="Permalink to EventStream&lt;T&gt;.eventType">#</a>
         </h4>
@@ -333,11 +333,11 @@ String get eventType =&gt; _eventType;
 </div>
 <div class="field inherited"><h4 id="first">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt;         <strong>first</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt;         <strong>first</strong> <a class="anchor-link"
             href="#first"
             title="Permalink to EventStream&lt;T&gt;.first">#</a>
         </h4>
-        <div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+        <div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Returns the first element of the stream.</p>
 <p>Stops listening to the stream after the first element has been received.</p>
 <p>Internally the method cancels its subscription after the first element.
@@ -346,7 +346,7 @@ and cannot be reused after a call to this getter.</p>
 <p>If an error event occurs before the first data event, the resulting future
 is completed with that error.</p>
 <p>If this stream is empty (a done event occurs before the first data event),
-the resulting future completes with a <a class="crossref" href="http://api.dartlang.org/dart_core/StateError.html">StateError</a>.</p>
+the resulting future completes with a <a class="crossref" href="https://api.dartlang.org/dart_core/StateError.html">StateError</a>.</p>
 <p>Except for the type of the error, this method is equivalent to
 <code>this.elementAt(0)</code>.</p>
 <pre class="source">
@@ -369,7 +369,7 @@ Future&lt;T&gt; get first {
 </div>
 <div class="field"><h4 id="hasSubscriptions">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>         <strong>hasSubscriptions</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>         <strong>hasSubscriptions</strong> <a class="anchor-link"
             href="#hasSubscriptions"
             title="Permalink to EventStream&lt;T&gt;.hasSubscriptions">#</a>
         </h4>
@@ -381,14 +381,14 @@ bool get hasSubscriptions =&gt; _subscriptions.length &gt; 0;
 </div>
 <div class="field"><h4 id="isBroadcast">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>         <strong>isBroadcast</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>         <strong>isBroadcast</strong> <a class="anchor-link"
             href="#isBroadcast"
             title="Permalink to EventStream&lt;T&gt;.isBroadcast">#</a>
         </h4>
         <div class="doc">
 <div class="inherited">
 <p>Reports whether this stream is a broadcast stream.</p>
-<div class="docs-inherited-from">docs inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; </div></div>
+<div class="docs-inherited-from">docs inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; </div></div>
 <pre class="source">
 bool get isBroadcast =&gt; true;
 </pre>
@@ -396,11 +396,11 @@ bool get isBroadcast =&gt; true;
 </div>
 <div class="field inherited"><h4 id="isEmpty">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>&gt;         <strong>isEmpty</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>&gt;         <strong>isEmpty</strong> <a class="anchor-link"
             href="#isEmpty"
             title="Permalink to EventStream&lt;T&gt;.isEmpty">#</a>
         </h4>
-        <div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+        <div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Reports whether this stream contains any elements.</p>
 <p>Stops listening to the stream after the first element has been received.</p>
 <p>Internally the method cancels its subscription after the first element.
@@ -426,16 +426,16 @@ Future&lt;bool&gt; get isEmpty {
 </div>
 <div class="field inherited"><h4 id="last">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt;         <strong>last</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt;         <strong>last</strong> <a class="anchor-link"
             href="#last"
             title="Permalink to EventStream&lt;T&gt;.last">#</a>
         </h4>
-        <div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+        <div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Returns the last element of the stream.</p>
 <p>If an error event occurs before the first data event, the resulting future
 is completed with that error.</p>
 <p>If this stream is empty (a done event occurs before the first data event),
-the resulting future completes with a <a class="crossref" href="http://api.dartlang.org/dart_core/StateError.html">StateError</a>.</p>
+the resulting future completes with a <a class="crossref" href="https://api.dartlang.org/dart_core/StateError.html">StateError</a>.</p>
 <pre class="source">
 Future&lt;T&gt; get last {
  _Future&lt;T&gt; future = new _Future&lt;T&gt;();
@@ -463,11 +463,11 @@ Future&lt;T&gt; get last {
 </div>
 <div class="field inherited"><h4 id="length">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="http://api.dartlang.org/dart_core/int.html" ref="external">int</a>&gt;         <strong>length</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="https://api.dartlang.org/dart_core/int.html" ref="external">int</a>&gt;         <strong>length</strong> <a class="anchor-link"
             href="#length"
             title="Permalink to EventStream&lt;T&gt;.length">#</a>
         </h4>
-        <div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+        <div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Counts the elements in the stream. </p>
 <pre class="source">
 Future&lt;int&gt; get length {
@@ -487,15 +487,15 @@ Future&lt;int&gt; get length {
 </div>
 <div class="field inherited"><h4 id="single">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt;         <strong>single</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt;         <strong>single</strong> <a class="anchor-link"
             href="#single"
             title="Permalink to EventStream&lt;T&gt;.single">#</a>
         </h4>
-        <div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+        <div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Returns the single element.</p>
 <p>If an error event occurs before or after the first data event, the
 resulting future is completed with that error.</p>
-<p>If <code>this</code> is empty or has more than one element throws a <a class="crossref" href="http://api.dartlang.org/dart_core/StateError.html">StateError</a>.</p>
+<p>If <code>this</code> is empty or has more than one element throws a <a class="crossref" href="https://api.dartlang.org/dart_core/StateError.html">StateError</a>.</p>
 <pre class="source">
 Future&lt;T&gt; get single {
  _Future&lt;T&gt; future = new _Future&lt;T&gt;();
@@ -544,13 +544,13 @@ EventDispatcher get target =&gt; _target;
 <h3>Methods</h3>
 <div class="method inherited"><h4 id="any">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>&gt; <strong>any</strong>(<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#any"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>&gt; <strong>any</strong>(<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#any"
               title="Permalink to EventStream&lt;T&gt;.any">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Checks whether 
 <span class="param">test</span> accepts any element provided by this stream.</p>
-<p>Completes the <a class="crossref" href="http://api.dartlang.org/dart_async/Future.html">Future</a> when the answer is known.</p>
-<p>If this stream reports an error, the <a class="crossref" href="http://api.dartlang.org/dart_async/Future.html">Future</a> reports that error.</p>
+<p>Completes the <a class="crossref" href="https://api.dartlang.org/dart_async/Future.html">Future</a> when the answer is known.</p>
+<p>If this stream reports an error, the <a class="crossref" href="https://api.dartlang.org/dart_async/Future.html">Future</a> reports that error.</p>
 <p>Stops listening to the stream after the first matching element has been
 found.</p>
 <p>Internally the method cancels its subscription after this element. This
@@ -584,7 +584,7 @@ Future&lt;bool&gt; any(bool test(T element)) {
 </div>
 <div class="method"><h4 id="asBroadcastStream">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>asBroadcastStream</strong>({void onListen(<a href="http://api.dartlang.org/dart_async/StreamSubscription.html" ref="external">StreamSubscription</a> subscription), void onCancel(<a href="http://api.dartlang.org/dart_async/StreamSubscription.html" ref="external">StreamSubscription</a> subscription)}) <a class="anchor-link" href="#asBroadcastStream"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>asBroadcastStream</strong>({void onListen(<a href="https://api.dartlang.org/dart_async/StreamSubscription.html" ref="external">StreamSubscription</a> subscription), void onCancel(<a href="https://api.dartlang.org/dart_async/StreamSubscription.html" ref="external">StreamSubscription</a> subscription)}) <a class="anchor-link" href="#asBroadcastStream"
               title="Permalink to EventStream&lt;T&gt;.asBroadcastStream">#</a></h4>
 <div class="doc">
 <div class="inherited">
@@ -600,7 +600,7 @@ that represents the underlying subscription to this stream. It is
 possible to pause, resume or cancel the subscription during the call
 to 
 <span class="param">onListen</span>. It is not possible to change the event handlers, including
-using <a class="crossref" href="http://api.dartlang.org/dart_async/StreamSubscription.html#asFuture">StreamSubscription.asFuture</a>.</p>
+using <a class="crossref" href="https://api.dartlang.org/dart_async/StreamSubscription.html#asFuture">StreamSubscription.asFuture</a>.</p>
 <p>If 
 <span class="param">onCancel</span> is provided, it is called in a similar way to 
 <span class="param">onListen</span>
@@ -610,7 +610,7 @@ a new listener, the
 <p>Use the callbacks, for example, for pausing the underlying subscription
 while having no subscribers to prevent losing events, or canceling the
 subscription when there are no listeners.</p>
-<div class="docs-inherited-from">docs inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; </div></div>
+<div class="docs-inherited-from">docs inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; </div></div>
 <pre class="source">
 Stream&lt;T&gt; asBroadcastStream({
  void onListen(StreamSubscription subscription),
@@ -637,7 +637,7 @@ void cancelSubscriptions() {
 </div>
 <div class="method"><h4 id="capture">
 <button class="show-code">Code</button>
-<a href="../stagexl/EventStreamSubscription.html">EventStreamSubscription</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>capture</strong>(void onData(<a href="../stagexl/EventStream.html">T</a> event), {<a href="http://api.dartlang.org/dart_core/int.html" ref="external">int</a> priority: 0}) <a class="anchor-link" href="#capture"
+<a href="../stagexl/EventStreamSubscription.html">EventStreamSubscription</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>capture</strong>(void onData(<a href="../stagexl/EventStream.html">T</a> event), {<a href="https://api.dartlang.org/dart_core/int.html" ref="external">int</a> priority: 0}) <a class="anchor-link" href="#capture"
               title="Permalink to EventStream&lt;T&gt;.capture">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -650,13 +650,13 @@ EventStreamSubscription&lt;T&gt; capture(void onData(T event), { int priority: 0
 </div>
 <div class="method inherited"><h4 id="contains">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>&gt; <strong>contains</strong>(<a href="http://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> needle) <a class="anchor-link" href="#contains"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>&gt; <strong>contains</strong>(<a href="https://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> needle) <a class="anchor-link" href="#contains"
               title="Permalink to EventStream&lt;T&gt;.contains">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Checks whether 
 <span class="param">needle</span> occurs in the elements provided by this stream.</p>
-<p>Completes the <a class="crossref" href="http://api.dartlang.org/dart_async/Future.html">Future</a> when the answer is known.
-If this stream reports an error, the <a class="crossref" href="http://api.dartlang.org/dart_async/Future.html">Future</a> will report that error.</p>
+<p>Completes the <a class="crossref" href="https://api.dartlang.org/dart_async/Future.html">Future</a> when the answer is known.
+If this stream reports an error, the <a class="crossref" href="https://api.dartlang.org/dart_async/Future.html">Future</a> will report that error.</p>
 <pre class="source">
 Future&lt;bool&gt; contains(Object needle) {
  _Future&lt;bool&gt; future = new _Future&lt;bool&gt;();
@@ -685,9 +685,9 @@ Future&lt;bool&gt; contains(Object needle) {
 </div>
 <div class="method inherited"><h4 id="distinct">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>distinct</strong>([<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> equals(<a href="../stagexl/EventStream.html">T</a> previous, <a href="../stagexl/EventStream.html">T</a> next)]) <a class="anchor-link" href="#distinct"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>distinct</strong>([<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> equals(<a href="../stagexl/EventStream.html">T</a> previous, <a href="../stagexl/EventStream.html">T</a> next)]) <a class="anchor-link" href="#distinct"
               title="Permalink to EventStream&lt;T&gt;.distinct">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Skips data events if they are equal to the previous data event.</p>
 <p>The returned stream provides the same events as this stream, except
 that it never provides two consequtive data events that are equal.</p>
@@ -704,12 +704,12 @@ Stream&lt;T&gt; distinct([bool equals(T previous, T next)]) {
 </div>
 <div class="method inherited"><h4 id="drain">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a> <strong>drain</strong>([futureValue]) <a class="anchor-link" href="#drain"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a> <strong>drain</strong>([futureValue]) <a class="anchor-link" href="#drain"
               title="Permalink to EventStream&lt;T&gt;.drain">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Discards all data on the stream, but signals when it's done or an error
 occured.</p>
-<p>When subscribing using <a class="crossref" href="http://api.dartlang.org/dart_async/Stream.html#drain">drain</a>, cancelOnError will be true. This means
+<p>When subscribing using <a class="crossref" href="https://api.dartlang.org/dart_async/Stream.html#drain">drain</a>, cancelOnError will be true. This means
 that the future will complete with the first error on the stream and then
 cancel the subscription.</p>
 <p>In case of a <code>done</code> event the future completes with the given
@@ -723,9 +723,9 @@ Future drain([var futureValue]) =&gt; listen(null, cancelOnError: true)
 </div>
 <div class="method inherited"><h4 id="elementAt">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>elementAt</strong>(<a href="http://api.dartlang.org/dart_core/int.html" ref="external">int</a> index) <a class="anchor-link" href="#elementAt"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>elementAt</strong>(<a href="https://api.dartlang.org/dart_core/int.html" ref="external">int</a> index) <a class="anchor-link" href="#elementAt"
               title="Permalink to EventStream&lt;T&gt;.elementAt">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Returns the value of the 
 <span class="param">index</span>th data event of this stream.</p>
 <p>Stops listening to the stream after the 
@@ -737,7 +737,7 @@ cannot be reused after a call to this method.</p>
 <p>If an error event occurs before the value is found, the future completes
 with this error.</p>
 <p>If a done event occurs before the value is found, the future completes
-with a <a class="crossref" href="http://api.dartlang.org/dart_core/RangeError.html">RangeError</a>.</p>
+with a <a class="crossref" href="https://api.dartlang.org/dart_core/RangeError.html">RangeError</a>.</p>
 <pre class="source">
 Future&lt;T&gt; elementAt(int index) {
  if (index is! int || index &lt; 0) throw new ArgumentError(index);
@@ -763,13 +763,13 @@ Future&lt;T&gt; elementAt(int index) {
 </div>
 <div class="method inherited"><h4 id="every">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>&gt; <strong>every</strong>(<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#every"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>&gt; <strong>every</strong>(<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#every"
               title="Permalink to EventStream&lt;T&gt;.every">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Checks whether 
 <span class="param">test</span> accepts all elements provided by this stream.</p>
-<p>Completes the <a class="crossref" href="http://api.dartlang.org/dart_async/Future.html">Future</a> when the answer is known.
-If this stream reports an error, the <a class="crossref" href="http://api.dartlang.org/dart_async/Future.html">Future</a> will report that error.</p>
+<p>Completes the <a class="crossref" href="https://api.dartlang.org/dart_async/Future.html">Future</a> when the answer is known.
+If this stream reports an error, the <a class="crossref" href="https://api.dartlang.org/dart_async/Future.html">Future</a> will report that error.</p>
 <pre class="source">
 Future&lt;bool&gt; every(bool test(T element)) {
  _Future&lt;bool&gt; future = new _Future&lt;bool&gt;();
@@ -798,12 +798,12 @@ Future&lt;bool&gt; every(bool test(T element)) {
 </div>
 <div class="method inherited"><h4 id="expand">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> <strong>expand</strong>(<a href="http://api.dartlang.org/dart_core/Iterable.html" ref="external">Iterable</a> convert(<a href="../stagexl/EventStream.html">T</a> value)) <a class="anchor-link" href="#expand"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> <strong>expand</strong>(<a href="https://api.dartlang.org/dart_core/Iterable.html" ref="external">Iterable</a> convert(<a href="../stagexl/EventStream.html">T</a> value)) <a class="anchor-link" href="#expand"
               title="Permalink to EventStream&lt;T&gt;.expand">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Creates a new stream from this stream that converts each element
 into zero or more events.</p>
-<p>Each incoming event is converted to an <a class="crossref" href="http://api.dartlang.org/dart_core/Iterable.html">Iterable</a> of new events,
+<p>Each incoming event is converted to an <a class="crossref" href="https://api.dartlang.org/dart_core/Iterable.html">Iterable</a> of new events,
 and each of these new events are then sent by the returned stream
 in order.</p>
 <p>The returned stream is not a broadcast stream, even if this stream is.</p>
@@ -816,9 +816,9 @@ Stream expand(Iterable convert(T value)) {
 </div>
 <div class="method inherited"><h4 id="firstWhere">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;dynamic&gt; <strong>firstWhere</strong>(<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element), {<a href="http://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> defaultValue()}) <a class="anchor-link" href="#firstWhere"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;dynamic&gt; <strong>firstWhere</strong>(<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element), {<a href="https://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> defaultValue()}) <a class="anchor-link" href="#firstWhere"
               title="Permalink to EventStream&lt;T&gt;.firstWhere">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Finds the first element of this stream matching 
 <span class="param">test</span>.</p>
 <p>Returns a future that is filled with the first element of this stream
@@ -870,9 +870,9 @@ Future&lt;dynamic&gt; firstWhere(bool test(T element), {Object defaultValue()}) 
 </div>
 <div class="method inherited"><h4 id="fold">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a> <strong>fold</strong>(initialValue, combine(previous, <a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#fold"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a> <strong>fold</strong>(initialValue, combine(previous, <a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#fold"
               title="Permalink to EventStream&lt;T&gt;.fold">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Reduces a sequence of values by repeatedly applying 
 <span class="param">combine</span>. </p>
 <pre class="source">
@@ -902,12 +902,12 @@ Future fold(var initialValue, combine(var previous, T element)) {
 </div>
 <div class="method inherited"><h4 id="forEach">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a> <strong>forEach</strong>(void action(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#forEach"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a> <strong>forEach</strong>(void action(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#forEach"
               title="Permalink to EventStream&lt;T&gt;.forEach">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Executes 
 <span class="param">action</span> on each data event of the stream.</p>
-<p>Completes the returned <a class="crossref" href="http://api.dartlang.org/dart_async/Future.html">Future</a> when all events of the stream
+<p>Completes the returned <a class="crossref" href="https://api.dartlang.org/dart_async/Future.html">Future</a> when all events of the stream
 have been processed. Completes the future with an error if the
 stream has an error event, or if 
 <span class="param">action</span> throws.</p>
@@ -935,9 +935,9 @@ Future forEach(void action(T element)) {
 </div>
 <div class="method inherited"><h4 id="handleError">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>handleError</strong>(<a href="http://api.dartlang.org/dart_core/Function.html" ref="external">Function</a> onError, {<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(error)}) <a class="anchor-link" href="#handleError"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>handleError</strong>(<a href="https://api.dartlang.org/dart_core/Function.html" ref="external">Function</a> onError, {<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(error)}) <a class="anchor-link" href="#handleError"
               title="Permalink to EventStream&lt;T&gt;.handleError">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Creates a wrapper Stream that intercepts some errors from this stream.</p>
 <p>If this stream sends an error that matches 
 <span class="param">test</span>, then it is intercepted
@@ -956,7 +956,7 @@ returns true. If
 with it. It can throw if it wants to raise a new (or the same) error,
 or simply return to make the stream forget the error.</p>
 <p>If you need to transform an error into a data event, use the more generic
-<a class="crossref" href="http://api.dartlang.org/dart_async/Stream.html#transform">Stream.transform</a> to handle the event by writing a data event to
+<a class="crossref" href="https://api.dartlang.org/dart_async/Stream.html#transform">Stream.transform</a> to handle the event by writing a data event to
 the output sink</p>
 <p>The returned stream is not a broadcast stream, even if this stream is.</p>
 <pre class="source">
@@ -968,9 +968,9 @@ Stream&lt;T&gt; handleError(Function onError, { bool test(error) }) {
 </div>
 <div class="method inherited"><h4 id="join">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="http://api.dartlang.org/dart_core/String.html" ref="external">String</a>&gt; <strong>join</strong>([<a href="http://api.dartlang.org/dart_core/String.html" ref="external">String</a> separator = ""]) <a class="anchor-link" href="#join"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="https://api.dartlang.org/dart_core/String.html" ref="external">String</a>&gt; <strong>join</strong>([<a href="https://api.dartlang.org/dart_core/String.html" ref="external">String</a> separator = ""]) <a class="anchor-link" href="#join"
               title="Permalink to EventStream&lt;T&gt;.join">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Collects string of data events' string representations.</p>
 <p>If 
 <span class="param">separator</span> is provided, it is inserted between any two
@@ -1010,12 +1010,12 @@ Future&lt;String&gt; join([String separator = ""]) {
 </div>
 <div class="method inherited"><h4 id="lastWhere">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;dynamic&gt; <strong>lastWhere</strong>(<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element), {<a href="http://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> defaultValue()}) <a class="anchor-link" href="#lastWhere"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;dynamic&gt; <strong>lastWhere</strong>(<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element), {<a href="https://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> defaultValue()}) <a class="anchor-link" href="#lastWhere"
               title="Permalink to EventStream&lt;T&gt;.lastWhere">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Finds the last element in this stream matching 
 <span class="param">test</span>.</p>
-<p>As <a class="crossref" href="http://api.dartlang.org/dart_async/Stream.html#firstWhere">firstWhere</a>, except that the last matching element is found.
+<p>As <a class="crossref" href="https://api.dartlang.org/dart_async/Stream.html#firstWhere">firstWhere</a>, except that the last matching element is found.
 That means that the result cannot be provided before this stream
 is done.</p>
 <pre class="source">
@@ -1057,7 +1057,7 @@ Future&lt;dynamic&gt; lastWhere(bool test(T element), {Object defaultValue()}) {
 </div>
 <div class="method"><h4 id="listen">
 <button class="show-code">Code</button>
-<a href="../stagexl/EventStreamSubscription.html">EventStreamSubscription</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>listen</strong>(void onData(<a href="../stagexl/EventStream.html">T</a> event), {<a href="http://api.dartlang.org/dart_core/Function.html" ref="external">Function</a> onError, void onDone(), <a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> cancelOnError: false, <a href="http://api.dartlang.org/dart_core/int.html" ref="external">int</a> priority: 0}) <a class="anchor-link" href="#listen"
+<a href="../stagexl/EventStreamSubscription.html">EventStreamSubscription</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>listen</strong>(void onData(<a href="../stagexl/EventStream.html">T</a> event), {<a href="https://api.dartlang.org/dart_core/Function.html" ref="external">Function</a> onError, void onDone(), <a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> cancelOnError: false, <a href="https://api.dartlang.org/dart_core/int.html" ref="external">int</a> priority: 0}) <a class="anchor-link" href="#listen"
               title="Permalink to EventStream&lt;T&gt;.listen">#</a></h4>
 <div class="doc">
 <div class="inherited">
@@ -1081,7 +1081,7 @@ Otherwise it is called with just the error object.</p>
 <p>If 
 <span class="param">cancelOnError</span> is true, the subscription is ended when
 the first error is reported. The default is false.</p>
-<div class="docs-inherited-from">docs inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; </div></div>
+<div class="docs-inherited-from">docs inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; </div></div>
 <pre class="source">
 EventStreamSubscription&lt;T&gt; listen(void onData(T event), { Function onError, void onDone(),
  bool cancelOnError: false, int priority: 0 }) {
@@ -1093,9 +1093,9 @@ EventStreamSubscription&lt;T&gt; listen(void onData(T event), { Function onError
 </div>
 <div class="method inherited"><h4 id="map">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> <strong>map</strong>(convert(<a href="../stagexl/EventStream.html">T</a> event)) <a class="anchor-link" href="#map"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> <strong>map</strong>(convert(<a href="../stagexl/EventStream.html">T</a> event)) <a class="anchor-link" href="#map"
               title="Permalink to EventStream&lt;T&gt;.map">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Creates a new stream that converts each element of this stream
 to a new value using the 
 <span class="param">convert</span> function.</p>
@@ -1109,10 +1109,10 @@ Stream map(convert(T event)) {
 </div>
 <div class="method inherited"><h4 id="pipe">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a> <strong>pipe</strong>(<a href="http://api.dartlang.org/dart_async/StreamConsumer.html" ref="external">StreamConsumer</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; streamConsumer) <a class="anchor-link" href="#pipe"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a> <strong>pipe</strong>(<a href="https://api.dartlang.org/dart_async/StreamConsumer.html" ref="external">StreamConsumer</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; streamConsumer) <a class="anchor-link" href="#pipe"
               title="Permalink to EventStream&lt;T&gt;.pipe">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
-<p>Binds this stream as the input of the provided <a class="crossref" href="http://api.dartlang.org/dart_async/StreamConsumer.html">StreamConsumer</a>.</p>
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<p>Binds this stream as the input of the provided <a class="crossref" href="https://api.dartlang.org/dart_async/StreamConsumer.html">StreamConsumer</a>.</p>
 <pre class="source">
 Future pipe(StreamConsumer&lt;T&gt; streamConsumer) {
  return streamConsumer.addStream(this).then((_) =&gt; streamConsumer.close());
@@ -1122,9 +1122,9 @@ Future pipe(StreamConsumer&lt;T&gt; streamConsumer) {
 </div>
 <div class="method inherited"><h4 id="reduce">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>reduce</strong>(<a href="../stagexl/EventStream.html">T</a> combine(<a href="../stagexl/EventStream.html">T</a> previous, <a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#reduce"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>reduce</strong>(<a href="../stagexl/EventStream.html">T</a> combine(<a href="../stagexl/EventStream.html">T</a> previous, <a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#reduce"
               title="Permalink to EventStream&lt;T&gt;.reduce">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Reduces a sequence of values by repeatedly applying 
 <span class="param">combine</span>.</p>
 <pre class="source">
@@ -1161,9 +1161,9 @@ Future&lt;T&gt; reduce(T combine(T previous, T element)) {
 </div>
 <div class="method inherited"><h4 id="singleWhere">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>singleWhere</strong>(<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#singleWhere"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>singleWhere</strong>(<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#singleWhere"
               title="Permalink to EventStream&lt;T&gt;.singleWhere">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Finds the single element in this stream matching 
 <span class="param">test</span>.</p>
 <p>Like <code>lastMatch</code>, except that it is an error if more than one
@@ -1211,9 +1211,9 @@ Future&lt;T&gt; singleWhere(bool test(T element)) {
 </div>
 <div class="method inherited"><h4 id="skip">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>skip</strong>(<a href="http://api.dartlang.org/dart_core/int.html" ref="external">int</a> count) <a class="anchor-link" href="#skip"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>skip</strong>(<a href="https://api.dartlang.org/dart_core/int.html" ref="external">int</a> count) <a class="anchor-link" href="#skip"
               title="Permalink to EventStream&lt;T&gt;.skip">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Skips the first 
 <span class="param">count</span> data events from this stream.</p>
 <p>The returned stream is not a broadcast stream, even if this stream is.</p>
@@ -1226,9 +1226,9 @@ Stream&lt;T&gt; skip(int count) {
 </div>
 <div class="method inherited"><h4 id="skipWhile">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>skipWhile</strong>(<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#skipWhile"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>skipWhile</strong>(<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#skipWhile"
               title="Permalink to EventStream&lt;T&gt;.skipWhile">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Skip data events from this stream while they are matched by 
 <span class="param">test</span>.</p>
 <p>Error and done events are provided by the returned stream unmodified.</p>
@@ -1245,9 +1245,9 @@ Stream&lt;T&gt; skipWhile(bool test(T element)) {
 </div>
 <div class="method inherited"><h4 id="take">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>take</strong>(<a href="http://api.dartlang.org/dart_core/int.html" ref="external">int</a> count) <a class="anchor-link" href="#take"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>take</strong>(<a href="https://api.dartlang.org/dart_core/int.html" ref="external">int</a> count) <a class="anchor-link" href="#take"
               title="Permalink to EventStream&lt;T&gt;.take">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Provides at most the first <code>n</code> values of this stream.</p>
 <p>Forwards the first <code>n</code> data events of this stream, and all error
 events, to the returned stream, and ends with a done event.</p>
@@ -1269,9 +1269,9 @@ Stream&lt;T&gt; take(int count) {
 </div>
 <div class="method inherited"><h4 id="takeWhile">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>takeWhile</strong>(<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#takeWhile"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>takeWhile</strong>(<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> element)) <a class="anchor-link" href="#takeWhile"
               title="Permalink to EventStream&lt;T&gt;.takeWhile">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Forwards data events while 
 <span class="param">test</span> is successful.</p>
 <p>The returned stream provides the same events as this stream as long
@@ -1294,9 +1294,9 @@ Stream&lt;T&gt; takeWhile(bool test(T element)) {
 </div>
 <div class="method inherited"><h4 id="timeout">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> <strong>timeout</strong>(<a href="http://api.dartlang.org/dart_core/Duration.html" ref="external">Duration</a> timeLimit, {void onTimeout(<a href="http://api.dartlang.org/dart_async/EventSink.html" ref="external">EventSink</a> sink)}) <a class="anchor-link" href="#timeout"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> <strong>timeout</strong>(<a href="https://api.dartlang.org/dart_core/Duration.html" ref="external">Duration</a> timeLimit, {void onTimeout(<a href="https://api.dartlang.org/dart_async/EventSink.html" ref="external">EventSink</a> sink)}) <a class="anchor-link" href="#timeout"
               title="Permalink to EventStream&lt;T&gt;.timeout">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Creates a new stream with the same events as this stream.</p>
 <p>Whenever more than 
 <span class="param">timeLimit</span> passes between two events from this stream,
@@ -1307,9 +1307,9 @@ The countdown is reset every time an event is forwarded from this stream,
 or when the stream is paused and resumed.</p>
 <p>The 
 <span class="param">onTimeout</span> function is called with one argument: an
-<a class="crossref" href="http://api.dartlang.org/dart_async/EventSink.html">EventSink</a> that allows putting events into the returned stream.
+<a class="crossref" href="https://api.dartlang.org/dart_async/EventSink.html">EventSink</a> that allows putting events into the returned stream.
 This <code>EventSink</code> is only valid during the call to <code>onTimeout</code>.</p>
-<p>If <code>onTimeout</code> is omitted, a timeout will just put a <a class="crossref" href="http://api.dartlang.org/dart_async/TimeoutException.html">TimeoutException</a>
+<p>If <code>onTimeout</code> is omitted, a timeout will just put a <a class="crossref" href="https://api.dartlang.org/dart_async/TimeoutException.html">TimeoutException</a>
 into the error channel of the returned stream.</p>
 <p>The returned stream is not a broadcast stream, even if this stream is.</p>
 <pre class="source">
@@ -1382,10 +1382,10 @@ Stream timeout(Duration timeLimit, {void onTimeout(EventSink sink)}) {
 </div>
 <div class="method inherited"><h4 id="toList">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="http://api.dartlang.org/dart_core/List.html" ref="external">List</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt;&gt; <strong>toList</strong>() <a class="anchor-link" href="#toList"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="https://api.dartlang.org/dart_core/List.html" ref="external">List</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt;&gt; <strong>toList</strong>() <a class="anchor-link" href="#toList"
               title="Permalink to EventStream&lt;T&gt;.toList">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
-<p>Collects the data of this stream in a <a class="crossref" href="http://api.dartlang.org/dart_core/List.html">List</a>. </p>
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<p>Collects the data of this stream in a <a class="crossref" href="https://api.dartlang.org/dart_core/List.html">List</a>. </p>
 <pre class="source">
 Future&lt;List&lt;T&gt;&gt; toList() {
  List&lt;T&gt; result = &lt;T&gt;[];
@@ -1406,10 +1406,10 @@ Future&lt;List&lt;T&gt;&gt; toList() {
 </div>
 <div class="method inherited"><h4 id="toSet">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="http://api.dartlang.org/dart_core/Set.html" ref="external">Set</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt;&gt; <strong>toSet</strong>() <a class="anchor-link" href="#toSet"
+<a href="https://api.dartlang.org/dart_async/Future.html" ref="external">Future</a>&lt;<a href="https://api.dartlang.org/dart_core/Set.html" ref="external">Set</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt;&gt; <strong>toSet</strong>() <a class="anchor-link" href="#toSet"
               title="Permalink to EventStream&lt;T&gt;.toSet">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
-<p>Collects the data of this stream in a <a class="crossref" href="http://api.dartlang.org/dart_core/Set.html">Set</a>. </p>
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<p>Collects the data of this stream in a <a class="crossref" href="https://api.dartlang.org/dart_core/Set.html">Set</a>. </p>
 <pre class="source">
 Future&lt;Set&lt;T&gt;&gt; toSet() {
  Set&lt;T&gt; result = new Set&lt;T&gt;();
@@ -1430,10 +1430,10 @@ Future&lt;Set&lt;T&gt;&gt; toSet() {
 </div>
 <div class="method inherited"><h4 id="transform">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> <strong>transform</strong>(<a href="http://api.dartlang.org/dart_async/StreamTransformer.html" ref="external">StreamTransformer</a>&lt;<a href="../stagexl/EventStream.html">T</a>, dynamic&gt; streamTransformer) <a class="anchor-link" href="#transform"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> <strong>transform</strong>(<a href="https://api.dartlang.org/dart_async/StreamTransformer.html" ref="external">StreamTransformer</a>&lt;<a href="../stagexl/EventStream.html">T</a>, dynamic&gt; streamTransformer) <a class="anchor-link" href="#transform"
               title="Permalink to EventStream&lt;T&gt;.transform">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
-<p>Chains this stream as the input of the provided <a class="crossref" href="http://api.dartlang.org/dart_async/StreamTransformer.html">StreamTransformer</a>.</p>
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<p>Chains this stream as the input of the provided <a class="crossref" href="https://api.dartlang.org/dart_async/StreamTransformer.html">StreamTransformer</a>.</p>
 <p>Returns the result of <code>streamTransformer.bind</code> itself.</p>
 <pre class="source">
 Stream transform(StreamTransformer&lt;T, dynamic&gt; streamTransformer) {
@@ -1444,9 +1444,9 @@ Stream transform(StreamTransformer&lt;T, dynamic&gt; streamTransformer) {
 </div>
 <div class="method inherited"><h4 id="where">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>where</strong>(<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> event)) <a class="anchor-link" href="#where"
+<a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a>&lt;<a href="../stagexl/EventStream.html">T</a>&gt; <strong>where</strong>(<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> test(<a href="../stagexl/EventStream.html">T</a> event)) <a class="anchor-link" href="#where"
               title="Permalink to EventStream&lt;T&gt;.where">#</a></h4>
-<div class="inherited-from">inherited from <a href="http://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
+<div class="inherited-from">inherited from <a href="https://api.dartlang.org/dart_async/Stream.html" ref="external">Stream</a> </div><div class="doc">
 <p>Creates a new stream from this stream that discards some data events.</p>
 <p>The new stream sends the same error and done events as this stream,
 but it only sends the data events that satisfy the 

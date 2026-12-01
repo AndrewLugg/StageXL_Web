@@ -1,30 +1,100 @@
-part of stagexl_demos;
+part of '../stagexl_demos.dart';
 
-class SoundDemo extends DisplayObjectContainer{
-
+class SoundDemo extends DisplayObjectContainer {
   final List<String> _heyJudeNotes = [
-    'C4', 'A3', 'A3', 'C4', 'D4', 'G3',
-    'G3', 'A3', 'A3#', 'F4', 'F4', 'E4', 'C4', 'D4', 'C4', 'A3#', 'A3',
-    'C4', 'D4', 'D4', 'D4', 'G4', 'F4', 'E4', 'F4', 'D4', 'C4',
-    'F3', 'G3', 'A3', 'D4', 'C4', 'C4', 'A3#', 'A3', 'E3', 'F3'];
+    'C4',
+    'A3',
+    'A3',
+    'C4',
+    'D4',
+    'G3',
+    'G3',
+    'A3',
+    'A3#',
+    'F4',
+    'F4',
+    'E4',
+    'C4',
+    'D4',
+    'C4',
+    'A3#',
+    'A3',
+    'C4',
+    'D4',
+    'D4',
+    'D4',
+    'G4',
+    'F4',
+    'E4',
+    'F4',
+    'D4',
+    'C4',
+    'F3',
+    'G3',
+    'A3',
+    'D4',
+    'C4',
+    'C4',
+    'A3#',
+    'A3',
+    'E3',
+    'F3',
+  ];
 
   final List<String> _heyJudeLyrics = [
-    'Hey ', 'Jude, ', "don't ", 'make ', 'it ', 'bad.<br>',
-    'Take ', 'a ', 'sad ', 'song ', 'and ', 'make ', 'it ', 'better.<br>',  '',  '',  '',
-    'Remember ', '', '', 'to ', 'let ', 'her ', 'into ', '', 'your ', 'heart.<br>',
-    'Than ', 'you ', 'can ', 'start ', '', 'to ', 'make ', 'things ', 'better.', '', ' '];
+    'Hey ',
+    'Jude, ',
+    "don't ",
+    'make ',
+    'it ',
+    'bad.<br>',
+    'Take ',
+    'a ',
+    'sad ',
+    'song ',
+    'and ',
+    'make ',
+    'it ',
+    'better.<br>',
+    '',
+    '',
+    '',
+    'Remember ',
+    '',
+    '',
+    'to ',
+    'let ',
+    'her ',
+    'into ',
+    '',
+    'your ',
+    'heart.<br>',
+    'Than ',
+    'you ',
+    'can ',
+    'start ',
+    '',
+    'to ',
+    'make ',
+    'things ',
+    'better.',
+    '',
+    ' ',
+  ];
 
   SoundDemo() {
-
-    var background = new Bitmap(resourceManager.getBitmapData('Background'));
+    var background = Bitmap(resourceManager.getBitmapData('Background'));
     addChild(background);
 
-    var piano = new Piano(_heyJudeNotes, _heyJudeLyrics);
+    var piano = Piano(_heyJudeNotes, _heyJudeLyrics);
     piano.x = 120;
     piano.y = 30;
     addChild(piano);
 
-    html.querySelector('#startOver').onClick.listen((e) => piano.resetSong());
+    web.document
+        .querySelector('#startOver')!
+        .onClick
+        .listen((e) => piano.resetSong());
   }
 }
 
@@ -32,25 +102,47 @@ class SoundDemo extends DisplayObjectContainer{
 //-----------------------------------------------------------------------------------
 
 class Piano extends DisplayObjectContainer {
-
   final List<String> songNotes;
   final List<String> songLyrics;
 
   final List<String> _pianoNotes = [
-    'C3', 'C3#', 'D3', 'D3#', 'E3', 'F3', 'F3#', 'G3', 'G3#', 'A3', 'A3#', 'B3',
-    'C4', 'C4#', 'D4', 'D4#', 'E4', 'F4', 'F4#', 'G4', 'G4#', 'A4', 'A4#', 'B4', 'C5'];
+    'C3',
+    'C3#',
+    'D3',
+    'D3#',
+    'E3',
+    'F3',
+    'F3#',
+    'G3',
+    'G3#',
+    'A3',
+    'A3#',
+    'B3',
+    'C4',
+    'C4#',
+    'D4',
+    'D4#',
+    'E4',
+    'F4',
+    'F4#',
+    'G4',
+    'G4#',
+    'A4',
+    'A4#',
+    'B4',
+    'C5',
+  ];
 
-  Map<String, PianoKey> _pianoKeys = new Map<String, PianoKey>();
-  Bitmap _karaokeFinger;
+  Map<String, PianoKey> _pianoKeys = Map<String, PianoKey>();
+  late final Bitmap _karaokeFinger;
   int _songNoteIndex = 0;
 
   Piano(this.songNotes, this.songLyrics) {
-
     // add piano keys
-    for(int n = 0, x = 0; n < _pianoNotes.length; n++) {
-      var sound = resourceManager.getSound('Note${n+1}');
+    for (int n = 0, x = 0; n < _pianoNotes.length; n++) {
+      var sound = resourceManager.getSound('Note${n + 1}');
       var pianoNote = _pianoNotes[n];
-      var pianoKey = _pianoKeys[pianoNote] = new PianoKey(this, pianoNote, sound);
+      var pianoKey = _pianoKeys[pianoNote] = PianoKey(this, pianoNote, sound);
 
       if (pianoNote.endsWith('#')) {
         pianoKey.x = x - 16;
@@ -65,7 +157,7 @@ class Piano extends DisplayObjectContainer {
     }
 
     // prepare karaoke finger
-    _karaokeFinger = new Bitmap(resourceManager.getBitmapData('Finger'));
+    _karaokeFinger = Bitmap(resourceManager.getBitmapData('Finger'));
     _karaokeFinger.pivotX = 20;
     addChild(_karaokeFinger);
 
@@ -75,9 +167,9 @@ class Piano extends DisplayObjectContainer {
   //---------------------------------------------------------------------------------
 
   checkSongNote(String note) {
-
     // is it the next note of the song?
-    if (_songNoteIndex < songNotes.length && songNotes[_songNoteIndex] == note) {
+    if (_songNoteIndex < songNotes.length &&
+        songNotes[_songNoteIndex] == note) {
       if (_songNoteIndex == songNotes.length - 1)
         resourceManager.getSound('Cheer').play();
 
@@ -97,22 +189,29 @@ class Piano extends DisplayObjectContainer {
   //---------------------------------------------------------------------------------
 
   _updateKaraoke() {
-
     // update karaoke lyrics
-    var lyricsDiv = html.querySelector('#lyrics');
+    var lyricsDiv = web.document.querySelector('#lyrics')!;
     var wordIndex = -1;
-    lyricsDiv.innerHtml = '';
+    lyricsDiv.textContent = '';
 
-    for(int w = 0, last = 0; w < songLyrics.length; w++)  {
+    for (int w = 0, last = 0; w < songLyrics.length; w++) {
       if (songLyrics[w] != '') last = w;
       if (w == this._songNoteIndex) wordIndex = last;
     }
 
-    for(int w = 0; w < songLyrics.length; w++) {
+    for (int w = 0; w < songLyrics.length; w++) {
       if (w == wordIndex) {
-        lyricsDiv.appendHtml('<span id="word">${songLyrics[w]}</span>');
+        final word = web.HTMLSpanElement()..id = 'word';
+        final text = songLyrics[w];
+        word.textContent = text.replaceAll('<br>', '');
+        lyricsDiv.appendChild(word);
+        if (text.endsWith('<br>')) lyricsDiv.appendChild(web.HTMLBRElement());
       } else {
-        lyricsDiv.appendHtml(songLyrics[w]);
+        final text = songLyrics[w];
+        lyricsDiv.appendChild(
+          web.document.createTextNode(text.replaceAll('<br>', '')),
+        );
+        if (text.endsWith('<br>')) lyricsDiv.appendChild(web.HTMLBRElement());
       }
     }
 
@@ -120,18 +219,27 @@ class Piano extends DisplayObjectContainer {
     if (_songNoteIndex < songNotes.length) {
       var songNote = songNotes[_songNoteIndex];
       if (_pianoKeys.containsKey(songNote)) {
-        var pianoKey = _pianoKeys[songNote];
+        var pianoKey = _pianoKeys[songNote]!;
         stage.juggler.removeTweens(_karaokeFinger);
         _karaokeFinger.y = 0;
 
-        stage.juggler.tween(_karaokeFinger, 0.4, TransitionFunction.easeInOutCubic)
-          .animate.x.to(pianoKey.x + pianoKey.width / 2);
-        stage.juggler.tween(this._karaokeFinger, 0.4, TransitionFunction.sine)
-          .animate.y.to(-10);
+        stage.juggler
+            .addTween(_karaokeFinger, 0.4, Transition.easeInOutCubic)
+            .animate
+            .x
+            .to(pianoKey.x + pianoKey.width / 2);
+        stage.juggler
+            .addTween(this._karaokeFinger, 0.4, Transition.sine)
+            .animate
+            .y
+            .to(-10);
       }
     } else {
-      stage.juggler.tween(_karaokeFinger, 0.4, TransitionFunction.linear)
-        .animate.alpha.to(0);
+      stage.juggler
+          .addTween(_karaokeFinger, 0.4, Transition.linear)
+          .animate
+          .alpha
+          .to(0);
     }
   }
 }
@@ -140,13 +248,11 @@ class Piano extends DisplayObjectContainer {
 //-----------------------------------------------------------------------------------
 
 class PianoKey extends Sprite {
-
   final Piano piano;
   final String note;
   final Sound sound;
 
   PianoKey(this.piano, this.note, this.sound) {
-
     String key;
 
     if (note.endsWith('#')) {
@@ -155,22 +261,29 @@ class PianoKey extends Sprite {
       key = 'KeyWhite0';
     } else if (note.startsWith('C') || note.startsWith('F')) {
       key = 'KeyWhite1';
-    } else if (note.startsWith('D') || note.startsWith('G') || note.startsWith('A')) {
+    } else if (note.startsWith('D') ||
+        note.startsWith('G') ||
+        note.startsWith('A')) {
       key = 'KeyWhite2';
-    } else if (note.startsWith('E') || note.startsWith('B')) {
+    } else {
       key = 'KeyWhite3';
     }
 
     // draw the key
     var bitmapData = resourceManager.getBitmapData(key);
-    var bitmap = new Bitmap(bitmapData);
+    var bitmap = Bitmap(bitmapData);
     this.addChild(bitmap);
 
     // print note on key
     var textColor = note.endsWith('#') ? Color.White : Color.Black;
-    var textFormat = new TextFormat('Helvetica,Arial', 10, textColor, align:TextFormatAlign.CENTER);
+    var textFormat = TextFormat(
+      'Helvetica,Arial',
+      10,
+      textColor,
+      align: TextFormatAlign.CENTER,
+    );
 
-    var textField = new TextField();
+    var textField = TextField();
     textField.defaultTextFormat = textFormat;
     textField.text = note;
     textField.width = bitmapData.width;
@@ -196,6 +309,6 @@ class PianoKey extends Sprite {
   }
 
   _keyUp(MouseEvent me) {
-      this.alpha = 1.0;
+    this.alpha = 1.0;
   }
 }

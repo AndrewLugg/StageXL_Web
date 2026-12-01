@@ -182,7 +182,7 @@ class Vector {
  Vector operator -() =&gt; new Vector(-_x, -_y);
  bool operator ==(Vector other) =&gt; _x == other._x &amp;&amp; _y == other._y;
 
- // ToDo: http://dartbug.com/11617
+ // ToDo: https://dartbug.com/11617
  int get hashCode =&gt; _x.hashCode + _y.hashCode * 7;
 
  bool equalsXY(num x, num y) =&gt; _x == x &amp;&amp; _y == y;
@@ -331,7 +331,7 @@ class Vector {
 <h3>Static Properties</h3>
 <div class="field"><h4 id="Epsilon">
 <button class="show-code">Code</button>
-const <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>Epsilon</strong> <a class="anchor-link"
+const <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>Epsilon</strong> <a class="anchor-link"
             href="#Epsilon"
             title="Permalink to Vector.Epsilon">#</a>
         </h4>
@@ -343,7 +343,7 @@ static const num Epsilon = 0.0000001
 </div>
 <div class="field"><h4 id="EpsilonSqr">
 <button class="show-code">Code</button>
-const <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>EpsilonSqr</strong> <a class="anchor-link"
+const <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>EpsilonSqr</strong> <a class="anchor-link"
             href="#EpsilonSqr"
             title="Permalink to Vector.EpsilonSqr">#</a>
         </h4>
@@ -358,15 +358,15 @@ static const num EpsilonSqr = Epsilon * Epsilon
 <h3>Constructors</h3>
 <div class="method"><h4 id="">
 <button class="show-code">Code</button>
-new <strong>Vector</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#"
+new <strong>Vector</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#"
               title="Permalink to Vector.Vector">#</a></h4>
 <div class="doc">
 <div class="inherited">
-<p>Creates a new <a class="crossref" href="http://api.dartlang.org/dart_core/Object.html">Object</a> instance.</p>
-<p><a class="crossref" href="http://api.dartlang.org/dart_core/Object.html">Object</a> instances have no meaningful state, and are only useful
-through their identity. An <a class="crossref" href="http://api.dartlang.org/dart_core/Object.html">Object</a> instance is equal to itself
+<p>Creates a new <a class="crossref" href="https://api.dartlang.org/dart_core/Object.html">Object</a> instance.</p>
+<p><a class="crossref" href="https://api.dartlang.org/dart_core/Object.html">Object</a> instances have no meaningful state, and are only useful
+through their identity. An <a class="crossref" href="https://api.dartlang.org/dart_core/Object.html">Object</a> instance is equal to itself
 only.</p>
-<div class="docs-inherited-from">docs inherited from <a href="http://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> </div></div>
+<div class="docs-inherited-from">docs inherited from <a href="https://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> </div></div>
 <pre class="source">
 Vector(num x, num y) : _x = x.toDouble(), _y = y.toDouble();
 </pre>
@@ -374,7 +374,7 @@ Vector(num x, num y) : _x = x.toDouble(), _y = y.toDouble();
 </div>
 <div class="method"><h4 id="polar">
 <button class="show-code">Code</button>
-new <strong>Vector.polar</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> len, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> angle) <a class="anchor-link" href="#polar"
+new <strong>Vector.polar</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> len, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> angle) <a class="anchor-link" href="#polar"
               title="Permalink to Vector.Vector.polar">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -397,7 +397,7 @@ Vector.zero() : _x = 0.0, _y = 0.0;
 <h3>Properties</h3>
 <div class="field"><h4 id="degrees">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>degrees</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>degrees</strong> <a class="anchor-link"
             href="#degrees"
             title="Permalink to Vector.degrees">#</a>
         </h4>
@@ -409,7 +409,7 @@ num get degrees =&gt; atan2(_y, _x) * 180 / PI;
 </div>
 <div class="field"><h4 id="hashCode">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/int.html" ref="external">int</a>         <strong>hashCode</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/int.html" ref="external">int</a>         <strong>hashCode</strong> <a class="anchor-link"
             href="#hashCode"
             title="Permalink to Vector.hashCode">#</a>
         </h4>
@@ -423,7 +423,7 @@ the hash codes. They will not be consistent between runs and
 there are no distribution guarantees.</p>
 <p>If a subclass overrides <a class="crossref" href="../stagexl/Vector.html#hashCode">hashCode</a> it should override the
 equality operator as well to maintain consistency.</p>
-<div class="docs-inherited-from">docs inherited from <a href="http://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> </div></div>
+<div class="docs-inherited-from">docs inherited from <a href="https://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> </div></div>
 <pre class="source">
 int get hashCode =&gt; _x.hashCode + _y.hashCode * 7;
 </pre>
@@ -431,7 +431,7 @@ int get hashCode =&gt; _x.hashCode + _y.hashCode * 7;
 </div>
 <div class="field"><h4 id="isNormalized">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>         <strong>isNormalized</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>         <strong>isNormalized</strong> <a class="anchor-link"
             href="#isNormalized"
             title="Permalink to Vector.isNormalized">#</a>
         </h4>
@@ -443,7 +443,7 @@ bool get isNormalized =&gt; ((_x * _x + _y * _y) - 1).abs() &lt; EpsilonSqr;
 </div>
 <div class="field"><h4 id="isValid">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>         <strong>isValid</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>         <strong>isValid</strong> <a class="anchor-link"
             href="#isValid"
             title="Permalink to Vector.isValid">#</a>
         </h4>
@@ -455,7 +455,7 @@ bool get isValid =&gt; (_x.isNaN || _y.isNaN || _x.isInfinite || _y.isInfinite) 
 </div>
 <div class="field"><h4 id="isZero">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>         <strong>isZero</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a>         <strong>isZero</strong> <a class="anchor-link"
             href="#isZero"
             title="Permalink to Vector.isZero">#</a>
         </h4>
@@ -467,7 +467,7 @@ bool get isZero =&gt; (_x == 0 &amp;&amp; _y == 0);
 </div>
 <div class="field"><h4 id="length">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>length</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>length</strong> <a class="anchor-link"
             href="#length"
             title="Permalink to Vector.length">#</a>
         </h4>
@@ -479,7 +479,7 @@ num get length =&gt; sqrt(_x * _x + _y * _y);
 </div>
 <div class="field"><h4 id="lengthSqr">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>lengthSqr</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>lengthSqr</strong> <a class="anchor-link"
             href="#lengthSqr"
             title="Permalink to Vector.lengthSqr">#</a>
         </h4>
@@ -491,7 +491,7 @@ num get lengthSqr =&gt; _x * _x + _y * _y;
 </div>
 <div class="field"><h4 id="rads">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>rads</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>rads</strong> <a class="anchor-link"
             href="#rads"
             title="Permalink to Vector.rads">#</a>
         </h4>
@@ -503,7 +503,7 @@ num get rads =&gt; atan2(_y, _x);
 </div>
 <div class="field"><h4 id="x">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>x</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>x</strong> <a class="anchor-link"
             href="#x"
             title="Permalink to Vector.x">#</a>
         </h4>
@@ -515,7 +515,7 @@ num get x =&gt; _x;
 </div>
 <div class="field"><h4 id="y">
 <button class="show-code">Code</button>
-final <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>y</strong> <a class="anchor-link"
+final <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a>         <strong>y</strong> <a class="anchor-link"
             href="#y"
             title="Permalink to Vector.y">#</a>
         </h4>
@@ -580,12 +580,12 @@ Vector operator /(Vector other) =&gt; new Vector(_x / other._x, _y / other._y);
 </div>
 <div class="method"><h4 id="==">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>operator ==</strong>(<a href="../stagexl/Vector.html">Vector</a> other) <a class="anchor-link" href="#=="
+<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>operator ==</strong>(<a href="../stagexl/Vector.html">Vector</a> other) <a class="anchor-link" href="#=="
               title="Permalink to Vector.operator ==">#</a></h4>
 <div class="doc">
 <div class="inherited">
 <p>The equality operator.</p>
-<p>The default behavior for all <a class="crossref" href="http://api.dartlang.org/dart_core/Object.html">Object</a>s is to return true if and
+<p>The default behavior for all <a class="crossref" href="https://api.dartlang.org/dart_core/Object.html">Object</a>s is to return true if and
 only if <code>this</code> and 
 <span class="param">other</span> are the same object.</p>
 <p>Override this method to specify a different equality relation on
@@ -603,7 +603,7 @@ should not change over time, or at least only change if one of the objects
 was modified.</p>
 <p>If a subclass overrides the equality operator it should override
 the <a class="crossref" href="../stagexl/Vector.html#hashCode">hashCode</a> method as well to maintain consistency.</p>
-<div class="docs-inherited-from">docs inherited from <a href="http://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> </div></div>
+<div class="docs-inherited-from">docs inherited from <a href="https://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> </div></div>
 <pre class="source">
 bool operator ==(Vector other) =&gt; _x == other._x &amp;&amp; _y == other._y;
 </pre>
@@ -624,7 +624,7 @@ Vector clone() =&gt; new Vector(_x, _y);
 </div>
 <div class="method"><h4 id="crossDet">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>crossDet</strong>(<a href="../stagexl/Vector.html">Vector</a> vec) <a class="anchor-link" href="#crossDet"
+<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>crossDet</strong>(<a href="../stagexl/Vector.html">Vector</a> vec) <a class="anchor-link" href="#crossDet"
               title="Permalink to Vector.crossDet">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -634,7 +634,7 @@ num crossDet(Vector vec) =&gt; _x * vec._y - _y * vec._x;
 </div>
 <div class="method"><h4 id="crossDetXY">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>crossDetXY</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#crossDetXY"
+<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>crossDetXY</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#crossDetXY"
               title="Permalink to Vector.crossDetXY">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -644,7 +644,7 @@ num crossDetXY(num x, num y) =&gt; _x * y - _y * x;
 </div>
 <div class="method"><h4 id="distance">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>distance</strong>(<a href="../stagexl/Vector.html">Vector</a> vec) <a class="anchor-link" href="#distance"
+<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>distance</strong>(<a href="../stagexl/Vector.html">Vector</a> vec) <a class="anchor-link" href="#distance"
               title="Permalink to Vector.distance">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -658,7 +658,7 @@ num distance(Vector vec) {
 </div>
 <div class="method"><h4 id="distanceSqr">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>distanceSqr</strong>(<a href="../stagexl/Vector.html">Vector</a> vec) <a class="anchor-link" href="#distanceSqr"
+<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>distanceSqr</strong>(<a href="../stagexl/Vector.html">Vector</a> vec) <a class="anchor-link" href="#distanceSqr"
               title="Permalink to Vector.distanceSqr">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -672,7 +672,7 @@ num distanceSqr(Vector vec) {
 </div>
 <div class="method"><h4 id="distanceXY">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>distanceXY</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#distanceXY"
+<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>distanceXY</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#distanceXY"
               title="Permalink to Vector.distanceXY">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -686,7 +686,7 @@ num distanceXY(num x, num y) {
 </div>
 <div class="method"><h4 id="distanceXYSqr">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>distanceXYSqr</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#distanceXYSqr"
+<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>distanceXYSqr</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#distanceXYSqr"
               title="Permalink to Vector.distanceXYSqr">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -700,7 +700,7 @@ num distanceXYSqr(num x, num y) {
 </div>
 <div class="method"><h4 id="dot">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>dot</strong>(<a href="../stagexl/Vector.html">Vector</a> vec) <a class="anchor-link" href="#dot"
+<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>dot</strong>(<a href="../stagexl/Vector.html">Vector</a> vec) <a class="anchor-link" href="#dot"
               title="Permalink to Vector.dot">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -710,7 +710,7 @@ num dot(Vector vec) =&gt; _x * vec._x + _y * vec._y;
 </div>
 <div class="method"><h4 id="dotXY">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>dotXY</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#dotXY"
+<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> <strong>dotXY</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#dotXY"
               title="Permalink to Vector.dotXY">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -720,7 +720,7 @@ num dotXY(num x, num y) =&gt; _x * x + _y * y;
 </div>
 <div class="method"><h4 id="equalsXY">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>equalsXY</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#equalsXY"
+<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>equalsXY</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#equalsXY"
               title="Permalink to Vector.equalsXY">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -730,7 +730,7 @@ bool equalsXY(num x, num y) =&gt; _x == x &amp;&amp; _y == y;
 </div>
 <div class="method"><h4 id="isNear">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>isNear</strong>(<a href="../stagexl/Vector.html">Vector</a> other) <a class="anchor-link" href="#isNear"
+<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>isNear</strong>(<a href="../stagexl/Vector.html">Vector</a> other) <a class="anchor-link" href="#isNear"
               title="Permalink to Vector.isNear">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -740,7 +740,7 @@ bool isNear(Vector other) =&gt; distanceSqr(other) &lt; EpsilonSqr;
 </div>
 <div class="method"><h4 id="isNearXY">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>isNearXY</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#isNearXY"
+<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>isNearXY</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> y) <a class="anchor-link" href="#isNearXY"
               title="Permalink to Vector.isNearXY">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -750,7 +750,7 @@ bool isNearXY(num x, num y) =&gt; distanceXYSqr(x, y) &lt; EpsilonSqr;
 </div>
 <div class="method"><h4 id="isWithin">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>isWithin</strong>(<a href="../stagexl/Vector.html">Vector</a> other, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> epsilon) <a class="anchor-link" href="#isWithin"
+<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>isWithin</strong>(<a href="../stagexl/Vector.html">Vector</a> other, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> epsilon) <a class="anchor-link" href="#isWithin"
               title="Permalink to Vector.isWithin">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -760,7 +760,7 @@ bool isWithin(Vector other, num epsilon) =&gt; distanceSqr(other) &lt; epsilon *
 </div>
 <div class="method"><h4 id="isWithinXY">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>isWithinXY</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> y, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> epsilon) <a class="anchor-link" href="#isWithinXY"
+<a href="https://api.dartlang.org/dart_core/bool.html" ref="external">bool</a> <strong>isWithinXY</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> x, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> y, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> epsilon) <a class="anchor-link" href="#isWithinXY"
               title="Permalink to Vector.isWithinXY">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -770,7 +770,7 @@ bool isWithinXY(num x, num y, num epsilon) =&gt; distanceXYSqr(x, y) &lt; epsilo
 </div>
 <div class="method"><h4 id="lerp">
 <button class="show-code">Code</button>
-<a href="../stagexl/Vector.html">Vector</a> <strong>lerp</strong>(<a href="../stagexl/Vector.html">Vector</a> to, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> t) <a class="anchor-link" href="#lerp"
+<a href="../stagexl/Vector.html">Vector</a> <strong>lerp</strong>(<a href="../stagexl/Vector.html">Vector</a> to, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> t) <a class="anchor-link" href="#lerp"
               title="Permalink to Vector.lerp">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -844,7 +844,7 @@ Vector reflect(Vector normal) {
 </div>
 <div class="method"><h4 id="rotate">
 <button class="show-code">Code</button>
-<a href="../stagexl/Vector.html">Vector</a> <strong>rotate</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> rads) <a class="anchor-link" href="#rotate"
+<a href="../stagexl/Vector.html">Vector</a> <strong>rotate</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> rads) <a class="anchor-link" href="#rotate"
               title="Permalink to Vector.rotate">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -870,7 +870,7 @@ Vector rotateSpinor(Vector vec) {
 </div>
 <div class="method"><h4 id="scale">
 <button class="show-code">Code</button>
-<a href="../stagexl/Vector.html">Vector</a> <strong>scale</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> scale) <a class="anchor-link" href="#scale"
+<a href="../stagexl/Vector.html">Vector</a> <strong>scale</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> scale) <a class="anchor-link" href="#scale"
               title="Permalink to Vector.scale">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -882,7 +882,7 @@ Vector scale(num scale) {
 </div>
 <div class="method"><h4 id="scaleLength">
 <button class="show-code">Code</button>
-<a href="../stagexl/Vector.html">Vector</a> <strong>scaleLength</strong>(<a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> value) <a class="anchor-link" href="#scaleLength"
+<a href="../stagexl/Vector.html">Vector</a> <strong>scaleLength</strong>(<a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> value) <a class="anchor-link" href="#scaleLength"
               title="Permalink to Vector.scaleLength">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -895,7 +895,7 @@ Vector scaleLength(num value) {
 </div>
 <div class="method"><h4 id="slerp">
 <button class="show-code">Code</button>
-<a href="../stagexl/Vector.html">Vector</a> <strong>slerp</strong>(<a href="../stagexl/Vector.html">Vector</a> vec, <a href="http://api.dartlang.org/dart_core/num.html" ref="external">num</a> t) <a class="anchor-link" href="#slerp"
+<a href="../stagexl/Vector.html">Vector</a> <strong>slerp</strong>(<a href="../stagexl/Vector.html">Vector</a> vec, <a href="https://api.dartlang.org/dart_core/num.html" ref="external">num</a> t) <a class="anchor-link" href="#slerp"
               title="Permalink to Vector.slerp">#</a></h4>
 <div class="doc">
 <pre class="source">
@@ -931,12 +931,12 @@ Vector spinorBetween(Vector vec) {
 </div>
 <div class="method"><h4 id="toString">
 <button class="show-code">Code</button>
-<a href="http://api.dartlang.org/dart_core/String.html" ref="external">String</a> <strong>toString</strong>() <a class="anchor-link" href="#toString"
+<a href="https://api.dartlang.org/dart_core/String.html" ref="external">String</a> <strong>toString</strong>() <a class="anchor-link" href="#toString"
               title="Permalink to Vector.toString">#</a></h4>
 <div class="doc">
 <div class="inherited">
 <p>Returns a string representation of this object.</p>
-<div class="docs-inherited-from">docs inherited from <a href="http://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> </div></div>
+<div class="docs-inherited-from">docs inherited from <a href="https://api.dartlang.org/dart_core/Object.html" ref="external">Object</a> </div></div>
 <pre class="source">
 String toString() =&gt; "Vector [x=${_x}, y=${_y}]";
 </pre>

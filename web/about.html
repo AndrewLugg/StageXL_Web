@@ -10,7 +10,6 @@
     <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
     <link href="assets/css/stagexl.css" rel="stylesheet" />
 
-    <script type="text/javascript" src="../assets/prettify/run_prettify.js?lang=dart" defer="defer"></script>
 
     <script type="text/javascript">
         var _gaq = _gaq || [];
@@ -67,8 +66,10 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li><a href="docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="docs/accessibility.html">Accessibility</a></li>
                             <li><a href="docs/wiki-articles.html">Wiki Articles</a></li>
-                            <li><a href="docs/api/stagexl.html" target="_blank">API Reference</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                             <li><a href="docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                             <li><a href="docs/transitions.html">Transition Functions</a></li>
                         </ul>
@@ -91,58 +92,23 @@
 
     <div class="container" >
         <h2>Why StageXL?</h2>
-        <p>This library provides the Flash API build on top of open web standards (HTML5).
-        Developers who build applications with Flash may have noticed that Flash isn't
-        a popular choice for web development anymore. Some of you probably think about
-        a migration strategy from Flash to HTML5.</p>
+        <p>StageXL is a 2D rendering engine for browser games and applications written in Dart.
+        Its display list API grew out of the ActionScript 3 and Adobe Flash APIs and is built
+        around stages, display objects, and containers.</p>
 
-        <p>What we try to achieve with StageXL:</p>
-        <ul>
-            <li>The library should be highly compatible with the Flash API.</li>
-            <li>The programming language should be similar to ActionScript 3.</li>
-        </ul>
+        <h2>Dart on the web</h2>
+        <p>Dart can compile StageXL applications to JavaScript or WebAssembly. StageXL renders through
+        browser APIs and can use WebGL or Canvas2D. See the
+        <a href="docs/getting-started.html">getting started guide</a> for a first project.</p>
 
-        <br />
-        <h2>Dart programming language</h2>
-        <p>JavaScript is the lingua franca of the Web. The problem with JavaScript is
-        that it sucks. You may disagree but if you come from the ActionScript world
-        you scratch your head and wonder. Maybe Google thought the same and started the
-        Dart programming language project. This language fixes all the flaws of JavaScript
-        and at the same time compiles to JavaScript to run your application on all modern browers.</p>
+        <h2>Project and extensions</h2>
+        <p>See the <a href="https://pub.dev/packages/stagexl">StageXL package</a> for releases and extension libraries.</p>
 
-        <p>Check out the projects web site: <a href="http://www.dartlang.org/" target="_blank">The Dart programming language</a></p>
-
-        <br />
-        <h2>Roadmap</h2>
-        <p>StageXL is not finished and new features are added on a regular basis. Here
-        are some topics we think about. Let us know of your ideas and feature requests.</p>
-
-        <ul>
-            <li>Runtime support for Spine</li>
-            <li>Runtime support for Tiled Map Editor</li>
-            <li>Runtime support for ???</li>
-            <li>Additional BitmapFilters</li>
-            <li>Documentation!!! Community contributions are welcome :)</li>
-            <li><del>WebGL custom shaders</del></li>
-            <li><del>WebGL realtime filters</del></li>
-            <li><del>WebGL particle emitter</del></li>
-            <li><del>Support for WebGL.</del></li>
-            <li><del>Stage resize.(done)</del></li>
-            <li><del>TouchEvents.(done)</del></li>
-            <li><del>Support for masks. (done)</del></li>
-            <li><del>A FlipBook class which plays sprite sheet animations. (done)</del></li>
-            <li><del>The Graphics class for vector graphics. (done)</del></li>
-            <li><del>Support for BitmapFilters (done)</del></li>
-            <li><del>The Sound and SoundChannel classes. (done)</del></li>
-            <li><del>Mouse Cursors support, show Hand Cursor etc. (done)</del></li>
-        </ul>
-
-        <br />
         <h2>Contact</h2>
         <p>If you have a question or you would like to discuss about a feature request, please use
         the <a href="forum.html">StageXL Forum</a>.<br/>
         If you would like to report a bug, please use the
-        <a href="http://www.github.com/bp74/stagexl/issues" target="_blank">issue tracker</a> on github.<br/>
+        <a href="https://github.com/bp74/StageXL/issues" target="_blank">issue tracker</a> on GitHub.<br/>
         Last but not least you can send an email to the StageXL team: <a href="mailto:support@stagexl.org">support@stagexl.org</a>.
         </p>
 

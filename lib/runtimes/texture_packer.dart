@@ -1,16 +1,13 @@
-part of stagexl_runtimes;
+part of '../stagexl_runtimes.dart';
 
 class TexturePackerDemo extends DisplayObjectContainer {
-
-  TextureAtlas _textureAtlas;
+  final _textureAtlas = resourceManager.getTextureAtlas('levelUp');
 
   TexturePackerDemo() {
-
-    _textureAtlas = resourceManager.getTextureAtlas('levelUp');
     _showLevelupAnimation();
 
     BitmapData.load('images/LevelupTextureAtlas.png').then((bitmapData) {
-      Bitmap bitmap = new Bitmap(bitmapData);
+      Bitmap bitmap = Bitmap(bitmapData);
       bitmap.x = 70;
       bitmap.y = 40;
       addChild(bitmap);
@@ -18,11 +15,10 @@ class TexturePackerDemo extends DisplayObjectContainer {
   }
 
   _showLevelupAnimation() {
-
-    for(int i = 0, offset = 330; i < 7; i++) {
-
+    num offset = 330;
+    for (var i = 0; i < 7; i++) {
       var bitmapData = _textureAtlas.getBitmapData('LevelUp${i}');
-      var bitmap = new Bitmap(bitmapData)
+      var bitmap = Bitmap(bitmapData)
         ..pivotX = bitmapData.width / 2
         ..pivotY = bitmapData.height / 2
         ..x = offset + bitmapData.width / 2
@@ -31,12 +27,12 @@ class TexturePackerDemo extends DisplayObjectContainer {
         ..scaleY = 0.0
         ..addTo(this);
 
-      stage.juggler.tween(bitmap, 2.0, TransitionFunction.easeOutElastic)
+      stage.juggler.addTween(bitmap, 2.0, Transition.easeOutElastic)
         ..animate.scaleX.to(1.0)
         ..animate.scaleY.to(1.0)
         ..delay = i * 0.05;
 
-      stage.juggler.tween(bitmap, 0.4, TransitionFunction.linear)
+      stage.juggler.addTween(bitmap, 0.4, Transition.linear)
         ..animate.scaleX.to(0.0)
         ..animate.scaleY.to(0.0)
         ..delay = 2.0
@@ -47,6 +43,4 @@ class TexturePackerDemo extends DisplayObjectContainer {
 
     stage.juggler.delayCall(() => _showLevelupAnimation(), 3.0);
   }
-
 }
-

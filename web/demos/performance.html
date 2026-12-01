@@ -62,8 +62,10 @@
                         class="caret"></b> </a>
                         <ul class="dropdown-menu">
                             <li><a href="../docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="../docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="../docs/accessibility.html">Accessibility</a></li>
                             <li><a href="../docs/wiki-articles.html">Wiki Articles</a></li>
-                            <li><a href="../docs/api/stagexl.html" target="_blank">API Reference</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                             <li><a href="../docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                             <li><a href="../docs/transitions.html">Transition Functions</a></li>
                         </ul>
@@ -85,21 +87,16 @@
     <div class="container">
         <h1>
             Performance</h1>
-        <p>
-            This benchmark tests how many frames per second the browser is able to draw for a given number of
-            flags. You can increase the number of flags to see the effect on the frame rate. A modern desktop 
-            computer should be able to draw at least 20.000 flags (with WebGL) at a smooth frame rate of 60 fps. 
-            This benchmark depends on four important factors: The performance of your GPU for the draw 
-            calls, the performance of your CPU for the animation, the JavaScript code compiled by dart2js and 
-            last but not least the browser you are using.</p>
-            <p>Compare the benchmark numbers with the <a href="performance_flash.html">Flash Version</a>.</p>
-        <br />
+        <p>Add and remove flags to see how the frame rate changes. The result depends on your
+        device, browser, rendering engine, and the Dart compilation target.</p>
+        <p><a href="performance.html">Use WebAssembly when available</a> or
+        <a href="?target=js">run the JavaScript build</a> for comparison.</p>
+        <p id="dartTarget" role="status"></p>
         <div class="tabbable">
             <ul class="nav nav-tabs">
                 <li class="active"><a href="#demoShow" data-toggle="tab"><strong>Demo</strong></a></li>
-                <li><a href="#sourceMain" data-toggle="tab">main.dart</a></li>
-                <li><a href="#sourceDemo" data-toggle="tab">performance_demo.dart</a></li>
-                <li><a href="#sourceFlyingFlag" data-toggle="tab">flying_flag.dart</a></li>
+                <li><a href="#sourceMain" data-toggle="tab">Setup</a></li>
+                <li><a href="#sourceDemo" data-toggle="tab">performance.dart</a></li>
             </ul>
 
             <div class="tab-content">
@@ -122,130 +119,14 @@
                     <canvas id="stage" width="940" height="500">
                     </canvas>
                     <hr />
-                    Credits for this beautiful flags to: <a href="http://www.icondrawer.com" target="_blank">www.IconDrawer.com</a>.
+                    Credits for this beautiful flags to: <a href="https://www.icondrawer.com" target="_blank">www.IconDrawer.com</a>.
                 </div>
                 <div class="tab-pane" id="sourceMain">
-                  <pre class="prettyprint lang-dart" style="border:1px solid #ccc; padding: 10px 10px 10px 10px;">
-library demo;
-
-import &apos;dart:math&apos;;
-import &apos;dart:html&apos; as html;
-import &apos;package:stagexl/stagexl.dart&apos;;
-
-part &apos;performance_demo.dart&apos;;
-part &apos;flying_flag.dart&apos;;
-
-Stage stage = new Stage(html.querySelector(&apos;#stage&apos;), webGL: true);
-RenderLoop renderLoop = new RenderLoop();
-ResourceManager resourceManager = new ResourceManager();
-
-void main() {
-
-  renderLoop.addStage(stage);
-
-  resourceManager 
-    ..addTextureAtlas(&apos;flags&apos;, &apos;images/flags.json&apos;, TextureAtlasFormat.JSONARRAY);
-
-  resourceManager.load()
-    .then((_) =&gt; stage.addChild(new PerformanceDemo()))
-    .catchError((e) =&gt; print(e));
-}
-</pre>
+                  <pre class="prettyprint lang-dart" data-dart-source="web/stagexl_demos.dart"></pre>
+                    <pre class="prettyprint lang-dart" data-dart-source="lib/stagexl_demos.dart"></pre>
                 </div>
                 <div class="tab-pane" id="sourceDemo">
-                  <pre class="prettyprint lang-dart" style="border:1px solid #ccc; padding: 10px 10px 10px 10px;">
-part of demo;
-
-class PerformanceDemo extends DisplayObjectContainer {
-
-  PerformanceDemo() {
-
-    // let&apos;s start with 500 flags
-    _addFlags(500);
-
-    // add html-button event listeners
-    html.querySelector(&apos;#minus100&apos;).onClick.listen((e) =&gt; _removeFlags(100));
-    html.querySelector(&apos;#plus100&apos;).onClick.listen((e) =&gt; _addFlags(100));
-
-    // add event listener for EnterFrame (fps meter)
-    this.onEnterFrame.listen(_onEnterFrame);
-  }
-
-  //---------------------------------------------------------------------------------
-
-  num _fpsAverage = null;
-
-  _onEnterFrame(EnterFrameEvent e) {
-
-    if (_fpsAverage == null) {
-      _fpsAverage = 1.00 / e.passedTime;
-    } else {
-      _fpsAverage = 0.05 / e.passedTime + 0.95 * _fpsAverage;
-    }
-
-    html.querySelector(&apos;#fpsMeter&apos;).innerHtml = &apos;fps: ${_fpsAverage.round()}&apos;;
-  }
-
-  //---------------------------------------------------------------------------------
-
-  _addFlags(int amount) {
-
-    var random = new Random();
-    var textureAtlas = resourceManager.getTextureAtlas(&apos;flags&apos;);
-    var flagNames = textureAtlas.frameNames;
-
-    while(--amount &gt;= 0) {
-      var flagName = flagNames[random.nextInt(flagNames.length)];
-      var flagBitmapData = textureAtlas.getBitmapData(flagName);
-
-      var flyingFlag = new FlyingFlag(flagBitmapData, random.nextInt(200) - 100, random.nextInt(200) - 100);
-      flyingFlag.x = 30 + random.nextInt(940 - 60);
-      flyingFlag.y = 30 + random.nextInt(500 - 60);
-      addChild(flyingFlag);
-
-      stage.juggler.add(flyingFlag);
-    }
-
-    html.querySelector(&apos;#flagCounter&apos;).innerHtml = &apos;Flags: ${numChildren}&apos;;
-  }
-
-  //---------------------------------------------------------------------------------
-
-  _removeFlags(int amount) {
-
-    while(--amount &gt;= 0 &amp;&amp; numChildren &gt; 0) {
-      var displayObject = getChildAt(0);
-      displayObject.removeFromParent();
-      stage.juggler.remove(displayObject);
-    }
-
-    html.querySelector(&apos;#flagCounter&apos;).innerHtml = &apos;Flags: ${numChildren}&apos;;
-  }
-}
-</pre>
-                </div>
-                <div class="tab-pane" id="sourceFlyingFlag">
-                  <pre class="prettyprint lang-dart" style="border:1px solid #ccc; padding: 10px 10px 10px 10px;">
-part of demo;
-
-class FlyingFlag extends Bitmap implements Animatable {
-
-    num vx, vy;
-
-    FlyingFlag(BitmapData bitmapData, this.vx, this.vy):super(bitmapData) {
-      this.pivotX = bitmapData.width / 2;
-      this.pivotY = bitmapData.height / 2;
-    }
-
-    bool advanceTime(num time) {
-      var tx = x + vx * time;
-      var ty = y + vy * time;
-      if (tx &gt; 910 || tx &lt; 30) vx = -vx; else x = tx;
-      if (ty &gt; 470 || ty &lt; 30) vy = -vy; else y = ty;
-      return true;
-    }
-}
-</pre>
+                  <pre class="prettyprint lang-dart" data-dart-source="lib/demos/performance.dart"></pre>
                 </div>
 
             </div>
@@ -255,7 +136,9 @@ class FlyingFlag extends Bitmap implements Animatable {
     <script type="text/javascript" src="../assets/js/jquery-1.9.1.min.js"></script>
     <script type="text/javascript" src="../assets/js/bootstrap.min.js"></script>
 
-    <script type="application/dart" src="../stagexl_demos.dart"></script>
-    <script type="text/javascript" src="../assets/js/dart.js"></script>
+    <script type="module">
+        import { runDart } from '../dart-loader.mjs';
+        runDart('stagexl_demos');
+    </script>
 </body>
 </html>

@@ -1,24 +1,40 @@
-In Flash all DisplayObjects share the the same stage. With dartflash you can use multiple layers of stages. The advantage with this approach is that you can add your DisplayObjects to different stages (and therefore display lists). You will get better performance as soon as you can suspend the render loop on one of those stages (eg. the background of a game).
+# Rendering static and animated layers
 
-### Details ###
+If a game has a mostly static background, you can put it on a separate canvas. A stage in `StageRenderMode.AUTO_INVALID` redraws when you invalidate it. A foreground stage in `StageRenderMode.AUTO` redraws on every frame.
 
-Use two canvas elements on top of each other. One for the background of your game, the other for the foreground.
- 
-    <div style="position: relative; ">
-      <canvas id="bg" width="800" height="600" style="position: absolute"></canvas>
-      <canvas id="fg" width="800" height="600" style="position: absolute"></canvas>
-    </div>
+```html
+<div style="display: grid; width: fit-content">
+  <canvas id="bg" width="800" height="600" style="grid-area: 1 / 1"></canvas>
+  <canvas id="fg" width="800" height="600" style="grid-area: 1 / 1"></canvas>
+</div>
+```
 
+```dart
+import 'package:stagexl/stagexl.dart';
+import 'package:web/web.dart' as web;
 
-Now create two Stages out of those 2 canvas elements and set the "renderMode" property:
+void main() {
+  final backgroundCanvas =
+      web.document.querySelector('#bg') as web.HTMLCanvasElement;
+  final foregroundCanvas =
+      web.document.querySelector('#fg') as web.HTMLCanvasElement;
+  final background = Stage(backgroundCanvas,
+    options: StageOptions()..stageRenderMode = StageRenderMode.AUTO_INVALID,
+  );
+  final foreground = Stage(foregroundCanvas,
+    options: StageOptions()
+      ..transparent = true
+      ..backgroundColor = Color.Transparent,
+  );
 
-	var bg = new Stage(querySelector('#bg'));
-	var fg = new Stage(querySelector('#fg'), color: Color.Transparent);
-	
-	bg.renderMode = StageRenderMode.STOP;
-	fg.renderMode = StageRenderMode.AUTO;
-	
-In this sample the render loop will NOT render the background. Only the foreground will be rendered on every frame. If you want to change the content of the background you just set the "renderMode" to ONCE and the render loop will render the background on the next frame - but just once :)
+  // Add static content to background and moving objects to foreground.
+  RenderLoop()
+    ..addStage(background)
+    ..addStage(foreground);
 
-	stageBackground.renderMode = StageRenderMode.ONCE;
+  // Call this again whenever the background changes.
+  background.invalidate();
+}
+```
 
+Use the [performance demo](../demos/performance.html) to compare the Wasm and JavaScript builds on your device.

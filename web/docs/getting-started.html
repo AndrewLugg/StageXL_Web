@@ -67,8 +67,10 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li><a href="../docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="../docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="../docs/accessibility.html">Accessibility</a></li>
                             <li><a href="../docs/wiki-articles.html">Wiki Articles</a></li>
-                            <li><a href="api/stagexl.html" target="_blank">API Reference</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                             <li><a href="../docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                             <li><a href="../docs/transitions.html">Transition Functions</a></li>
                         </ul>
@@ -89,100 +91,72 @@
     </div>
 
 
-    <div class="container">
+    <main class="container">
         <h1>Getting Started</h1>
-        <p>This tutorial will show you how to get started with the Dart programming language and the StageXL library.</p>
-        
-        <h2>Dart Editor</h2>
-        <p>The easiest way to write Dart applications is to use the Dart Editor provided by the Dart team.
-        It is a lightweight editor based on Eclipse and you get full debugger support as well as nifty features
-        like autocomplete suggestions, code navigation and refactoring.</p>
-        <p>Get the Dart Editor here: 
-        <a href="http://www.dartlang.org/docs/editor/getting-started/" target="_blank">Getting Started With Dart Editor</a>
-        </p>
-        <p>Please download and install the editor, then continue with the next step.</p>
-        
-        <h2>Create a web application</h2>
-        <p>Launch the Dart Editor and open the <em>File / New Application</em> menu. Enter the name of your application 
-        as well as the location in the file system where the application should be created. Be sure to 
-        select <em>Web Application</em> as the sample content of the application. Finish the wizard and you will 
-        get your first Dart web application.</p>
-        
-        Please look at the three files named in accordance to your application name. Those three files contain the 
-        Cascading Style Sheets (.css), the Dart source code (.dart) and the HTML document (.html) of your application. 
-        Right click on the HTML document and select <em>Run in Dartium</em>. A new browser window with your application
-        will open and you have successfully finished this second step.
-        
-        <h2>Add a reference to StageXL</h2>
-        <p>An essential part of the Dart platform is the package manager called Pub. This package manager is built 
-        right into the Dart Editor and helps you to find and manage packages (also known as libraries). You can 
-        learn more about Pub here: <a href="https://www.dartlang.org/tools/pub/get-started" target="_blank">Getting Started With Pub</a>.</p>
-        
-        <p>You don't have to know all the details about Pub, to continue just double click the <em>pubspec.yaml</em> file
-        in your web application. Here you can enter the general information about your application, but let's focus
-        on the <em>Dependencies</em> section below. Those dependencies are the packages (libraries) your application
-        depends on. The first package (browser) is already configured and contains some bootstrap code to launch your 
-        application in different browsers. Now press the <em>Add</em> button and you will get asked about the name
-        of the package you want to add. Please enter "stagexl" in lowercase and press the <em>OK</em> button.<p>
-        
-        <p>All you have to do now is save the <em>pubspec.yaml</em> file by pressing CTRL-S. The Dart Editor will notice
-        the change in your Pub configuration and automatically download and install the StageXL package. After a few
-        seconds you should see a new <em>stagexl</em> folder under the <em>packages</em> folder.</p>
+        <p>Build a StageXL web app with Dart and run it as JavaScript or WebAssembly (Wasm).</p>
 
-        <h2>Prepare the HTML document</h2>
-        <p>You probably have a basic understanding of HTML, so the next step should be very easy. Double click the HTML
-        file in your application to open it. You will see some easy markup for the sample application, you can remove
-        stuff but please be cautious to not delete the two script references at the bottom of the file.</p>
-        
-        <p>The StageXL library depends on a so called Canvas element in HTML. The Canvas element is the area where
-        the content of your StageXL application will be drawn. Add the following markup to the HTML body to create
-        an area with the size of 800x600 pixel:</p>
-        
-        <pre class="prettyprint lang-html" style="border:1px solid #ccc; padding: 10px 10px 10px 10px;">
-&lt;canvas id="stage" width="800" height="600"&gt;&lt;/canvas&gt;
-</pre>
+        <h2 id="create">Create a Dart web app</h2>
+        <p>Install the current stable <a href="https://dart.dev/get-dart">Dart SDK</a>, then create a project and add StageXL and <code>package:web</code>.</p>
+        <pre><code>dart create -t web stagexl_app
+cd stagexl_app
+dart pub add stagexl:^2.3.2 web</code></pre>
 
-        <h2>Write your first Dart code</h2>
-        
-        <p>You are only one step away from being productive with Dart and StageXL. The easiest way to continue is
-        to replace the dart code of the sample application with the code below. Now start the application and you 
-        should see a red circle on the screen.</p>
-        
-        <p>
-        To learn more about the StageXL library, please read the wiki article:
-        <a href="wiki-articles.html?article=introduction">Introducing the core concepts of StageXL.</a><br/>
-        
-        To learn more about the Dart language, please read this:
-        <a href="http://www.dartlang.org/articles/idiomatic-dart/" target="_blank">Idiomatic Dart</a><br/>
-        
-        You can also learn from these StageXL samples: 
-        <a href="https://github.com/bp74/StageXL_Samples" target="_blank">Samples on GitHub</a><br/>
-        </p>
-        
-         <pre class="prettyprint lang-dart" style="border:1px solid #ccc; padding: 10px 10px 10px 10px;">
-import &apos;dart:html&apos; as html;
-import &apos;package:stagexl/stagexl.dart&apos;;
+        <h2 id="first-stage">Draw your first stage</h2>
+        <p>Replace <code>web/main.dart</code> with the code below. The stage uses the HTML canvas, and the render loop draws its display list.</p>
+        <pre class="prettyprint lang-dart" data-dart-source="web/docs/first_stage.dart"></pre>
+        <p>Replace <code>web/index.html</code> with this page.</p>
+        <pre class="prettyprint lang-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;My first StageXL app&lt;/title&gt;
+    &lt;script defer src="main.dart.js"&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;canvas id="stage" width="320" height="180"&gt;&lt;/canvas&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
 
-void main() {
+        <h2 id="javascript">Build for JavaScript</h2>
+        <pre><code>dart compile js -O2 web/main.dart -o web/main.dart.js
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web</code></pre>
+        <p>Open <code>http://localhost:8080</code>. You should see the red circle below. Run the compile command again after changing the Dart source.</p>
+        <canvas id="stage" width="320" height="180" aria-label="StageXL example showing a red circle" style="border: 1px solid #ddd"></canvas>
 
-  // setup the Stage and RenderLoop
-  var canvas = html.querySelector(&apos;#stage&apos;);
-  var stage = new Stage(canvas);
-  var renderLoop = new RenderLoop();
-  renderLoop.addStage(stage);
-  
-  // draw a red circle
-  var shape = new Shape();
-  shape.graphics.circle(100, 100, 60);
-  shape.graphics.fillColor(Color.Red);
-  stage.addChild(shape);
-}
-</pre>
-<br/>
-<br/>
+        <h2 id="webassembly">Build for WebAssembly</h2>
+        <p>StageXL moved its browser integration to <code>package:web</code> in 2.3.0 and fixed Wasm compatibility issues in 2.3.1.
+        Use StageXL 2.3.2 or later for this example. If you are migrating an existing app,
+        replace <code>dart:html</code> with <code>package:web</code> and use <code>dart:js_interop</code> where you call JavaScript directly.
+        Check that your other dependencies also support the Wasm target.</p>
+        <pre><code>dart compile wasm -O2 web/main.dart -o web/main.wasm</code></pre>
+        <p>Replace the JavaScript script tag in <code>web/index.html</code> with this module. It uses the generated <code>main.mjs</code> loader to fetch and run <code>main.wasm</code>.</p>
+        <pre class="prettyprint lang-html">&lt;script type="module"&gt;
+  import { compileStreaming } from './main.mjs';
 
+  const module = await compileStreaming(fetch('./main.wasm'));
+  const app = await module.instantiate({});
+  app.invokeMain();
+&lt;/script&gt;</pre>
+        <p>Serve the page over HTTP and configure your host to send <code>application/wasm</code> for <code>.wasm</code> files.
+        Use a <a href="https://dart.dev/web/wasm#webassembly-support-and-requirements">browser that supports Dart's Wasm requirements</a>.
+        For a wider range of browsers, ship the JavaScript build as a fallback.
+        This site's <a href="../demos/performance.html">performance demo</a> lets you run both targets.</p>
 
-    </div>
+        <h2>Keep learning</h2>
+        <ul>
+            <li><a href="wiki-articles.html?article=introduction">StageXL fundamentals</a></li>
+            <li><a href="accessibility.html">Accessibility branch guide</a></li>
+            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/">StageXL API reference</a></li>
+            <li><a href="https://dart.dev/interop/js-interop/package-web">Dart's browser API migration guide</a></li>
+            <li><a href="https://dart.dev/web/deployment">Dart web deployment guide</a></li>
+        </ul>
+    </main>
+
+    <script type="module">
+        import { runDart } from '../dart-loader.mjs';
+        runDart('docs/first_stage');
+    </script>
 
     <script type="text/javascript" src="../assets/js/jquery-1.9.1.min.js"></script>
     <script type="text/javascript" src="../assets/js/bootstrap.min.js"></script>

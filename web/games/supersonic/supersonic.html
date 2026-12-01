@@ -10,7 +10,7 @@
     <link href="../../assets/img/favicon.ico" rel="shortcut icon" type="image/x-icon">
     <link href="../../assets/css/bootstrap.min.css" rel="stylesheet" />
     <link href="../../assets/css/stagexl.css" rel="stylesheet" />
-    <link href='http://fonts.googleapis.com/css?family=Russo+One' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Russo+One' rel='stylesheet' type='text/css'>
 
     <script type="text/javascript">
         var _gaq = _gaq || [];
@@ -68,8 +68,10 @@
                       </a>
                       <ul class="dropdown-menu">
                           <li><a href="../../docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="../../docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="../../docs/accessibility.html">Accessibility</a></li>
                           <li><a href="../../docs/wiki-articles.html">Wiki Articles</a></li>
-                          <li><a href="../../docs/api/stagexl.html" target="_blank">API Reference</a></li>
+                          <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                           <li><a href="../../docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                           <li><a href="../../docs/transitions.html">Transition Functions</a></li>
                       </ul>
@@ -89,25 +91,25 @@
       </div>
   </div>
 
-  <div class="container">
-      <h1>Supersonic</h1>
-      <p>This game was developed with Flash/ActionScript and later ported to HTML5/Dart. The outer tunnel is rendered
-      with a Shape where the Graphics instance is cleared and updated at every frame. The obstacles are BitmapDatas
-      zoomed with Bitmaps. The collision check is achieved by checking the alpha-channel of the BitmapData at
-      the point of fly through. A mask limits the outer bounds of the tunnel.
-      </p>
-      <p>Special thanks to <a href="http://www.funwin.com" target="_blank">www.funwin.com</a> for providing the
-          Flash source code and artwork of this game.</p>
-      <hr>
-      <canvas id="stage" width="800" height="600"></canvas>
-      <div style="font-family:'Russo One',sans-serif">&nbsp;</div>
-  </div>
+    <main class="container">
+        <h1>Supersonic</h1>
+        <p>Move the mouse to steer through the tunnel and avoid obstacles.</p>
+        <canvas id="stage" width="800" height="600" style="display: block; width: 100%; max-width: 800px; height: auto; aspect-ratio: 4 / 3" aria-label="Supersonic game">
+            This game requires a browser with canvas support.
+        </canvas>
+        <p>Original Flash source and artwork courtesy of Funwin.
+        <a href="https://github.com/bp74/StageXL_Samples/tree/8e50a5e95fafd580a87cdd77d74cb120e3486040/web/supersonic">Original StageXL sample</a> ·
+        <a href="../LICENSE.txt">License</a></p>
+    </main>
 
-  <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
+    <script type="module">
+        import { runDart } from '../../dart-loader.mjs';
+        runDart('games/supersonic/index');
+    </script>
+
+  <script type="text/javascript" src="../../assets/js/jquery-1.9.1.min.js"></script>
   <script type="text/javascript" src="../../assets/js/bootstrap.min.js"></script>
 
-    <script type="application/dart" src="index.dart"></script>
-    <script type="text/javascript" src="../../assets/js/dart.js"></script>
 
   </body>
 </html>

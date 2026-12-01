@@ -1,0 +1,38 @@
+part of escape;
+
+class SpecialJokerChain extends Sprite implements Animatable {
+  late Bitmap _bitmap;
+  late List<BitmapData> _jokerBitmapDatas;
+  late num _currentTime;
+
+  SpecialJokerChain(
+    ResourceManager resourceManager,
+    Juggler juggler,
+    int direction,
+  ) {
+    mouseEnabled = false;
+
+    _currentTime = 0.0;
+    _jokerBitmapDatas = Grafix.getJokerChain(resourceManager, direction);
+
+    _bitmap = Bitmap(_jokerBitmapDatas[0]);
+    _bitmap.x = -25;
+    _bitmap.y = -25;
+    addChild(_bitmap);
+
+    addEventListener(Event.ADDED_TO_STAGE, (e) => juggler.add(this));
+    addEventListener(Event.REMOVED_FROM_STAGE, (e) => juggler.remove(this));
+  }
+
+  //------------------------------------------------
+
+  @override
+  bool advanceTime(num time) {
+    _currentTime += time;
+
+    var frame = (_currentTime * 10).toInt() % _jokerBitmapDatas.length;
+    _bitmap.bitmapData = _jokerBitmapDatas[frame];
+
+    return true;
+  }
+}

@@ -16,17 +16,17 @@ To control the size of the Canvas, you have to set the width and height **styles
 
 ## Stage ##
 
-The Stage adapts the Canvas element to the Display List. If the Canvas size is changing, the Stage will automatically scale the Display List to match with the new Canvas size. You can control how the Display List is scaled with the *stageScaleMode* and *align* property. The exmample below shows the default configuration of the Stage.
+The Stage adapts the Canvas element to the Display List. If the Canvas size is changing, the Stage will automatically scale the Display List to match with the Canvas size. You can control how the Display List is scaled with the *scaleMode* and *align* property. The example below shows the default configuration of the Stage.
 
-    var canvas = html.querySelector('#myStage');
-    var stage = new Stage(canvas);  
+    var canvas = web.document.querySelector('#myStage') as web.HTMLCanvasElement;
+    var stage = Stage(canvas);  
     stage.scaleMode = StageScaleMode.SHOW_ALL;
     stage.align = StageAlign.NONE;
 
 It is also important to be aware of the coordinate system of the Stage and Display List. The Stage constructor takes two optional parameters to define the default coordinate system, if those parameters are not supplied the current width and height properties of the Canvas element  are used. 
 
-    var canvas = html.querySelector('#myStage');
-    var stage = new Stage(canvas, width: 800, height: 600);  
+    var canvas = web.document.querySelector('#myStage') as web.HTMLCanvasElement;
+    var stage = Stage(canvas, width: 800, height: 600);  
 
 This way the Stage is using a coordinate system of 800x600 pixels, regardless of the size of the Stage. Even if the Canvas is much smaller or bigger, your Display Objects are still placed within a 800x600 grid. Please note that the size of this grid can change dependent on the scaleMode property. To get the current size of the Stage, you can query the *contentRectangle* property.
 
@@ -37,37 +37,37 @@ This way the Stage is using a coordinate system of 800x600 pixels, regardless of
 The StageScaleMode defines how the Stage is scaled inside of the Canvas.
 
 * **SHOW_ALL**: (Default) The Stage is scaled to fit inside the available Canvas area and the aspect ratio of the Display List is constant. To avoid distortions the Stage is extended to the left, right, top or bottom side.
-* **NO_SCALE**: The Stage is not scaled and every pixel of the Stage corresponds with a pixel on the Canvas. If you use this scale mode your application should be capable of using the additional Stage area.
+* **NO_SCALE**: The Stage is not scaled and each stage unit corresponds to one CSS pixel. If you use this scale mode your application should be capable of using the additional Stage area.
 * **NO_BORDER**: The Stage is scaled to fit inside the available Canvas area and the aspect ratio of the Display List is constant. To avoid distortions the Stage is truncated on the left, right, top or bottom side.
 * **EXACT_FIT**: The Stage is scaled to fit inside the available Canvas area and the aspect ratio of the Display List is adjusted. If the aspect ratio of the canvas is different to the Stage, the Display List will be distorted.
 
 The following original 100w,100h image:
 
-![original](http://www.stagexl.org/assets/screenshot/orig.png)
+![original](../assets/screenshot/orig.png)
 
 Placed on a stage initialized with:
 
-	var stage = new Stage(canvas, width: 100, height: 100);
-	stage.align = StageAlign.TOP_LEFT; 
+    var stage = Stage(canvas, width: 100, height: 100);
+    stage.align = StageAlign.TOP_LEFT; 
 
 Will display as follows when placed in an html canvas with a width of 200px and a height of 75px:
 
 ##### SHOW_ALL #####
-![showall](http://www.stagexl.org/assets/screenshot/show_all.png)
+![showall](../assets/screenshot/show_all.png)
 
 ##### NO_SCALE #####
-![noscale](http://www.stagexl.org/assets/screenshot/no_scale.png)
+![noscale](../assets/screenshot/no_scale.png)
 
 ##### NO_BORDER #####
-![noborder](http://www.stagexl.org/assets/screenshot/no_border.png)
+![noborder](../assets/screenshot/no_border.png)
 
 ##### EXACT_FIT #####
-![exactfit](http://www.stagexl.org/assets/screenshot/exact_fit.png)
+![exactfit](../assets/screenshot/exact_fit.png)
 
 
 ## StageAlign ##
 
-According to the StageScaleMode setting and the aspect ratio of the Stage and Canvas it is necessary to extended or truncated the available Stage area to fit inside the available Canvas area. To align the new Stage area you can set the Stage.align property to one of the following values.
+According to the StageScaleMode setting and the aspect ratio of the Stage and Canvas it is necessary to extended or truncated the available Stage area to fit inside the available Canvas area. To align the Stage area you can set the Stage.align property to one of the following values.
 
 * **NONE**: (Default) Don't align the Stage, therefore it will be in the center.
 * **LEFT**: Align the Stage to the left edge.
@@ -92,12 +92,13 @@ HTML/CSS (without enclosing head and body tags):
     
     <canvas id="stage"></canvas>
 
-Dart:
+Dart (using the imports shown in the complete example below):
 
-    var canvas = html.querySelector('#stage');
-    var stage = new Stage(canvas);
+    var canvas = web.document.querySelector('#stage') as web.HTMLCanvasElement;
+    var stage = Stage(canvas);
     stage.scaleMode = StageScaleMode.NO_SCALE;
     stage.align = StageAlign.TOP_LEFT;
+    RenderLoop().addStage(stage);
 
 This way you will get a Stage that fits exactly to the display area of the window. We didn't define the width and height attribute of the canvas element, because those attributes will change automatically to match the available display size. 
 
@@ -107,19 +108,21 @@ Here are two other frequently used configurations:
 
 Scale the Stage to fit within the available Canvas area. Show borders on the left/right or top/bottom side if the aspect ratio does not match. Never truncate any content from the Stage.
 
-    var stage = new Stage(canvas);
+    var stage = Stage(canvas);
     stage.scaleMode = StageScaleMode.SHOW_ALL;
     stage.align = StageAlign.NONE;
 
 Scale the Stage to fill the whole Canvas area. If the aspect ratio does not match, truncate parts from the Stage, but never show any borders.
 
-    var stage = new Stage(canvas);
+    var stage = Stage(canvas);
     stage.scaleMode = StageScaleMode.NO_BORDER;
     stage.align = StageAlign.NONE;
 
 ## Getting Started Example ##
 
-To understand the different StageScaleMode and StageAlign settings, it's best to try a little demo and play with the different settings. This exmaple shows a blue background Bitmap and a red circle Shape in the center. Resize the browser window to see the effect.
+To understand the different StageScaleMode and StageAlign settings, it's best to try a little demo and play with the different settings. This example shows a blue background Bitmap and a red circle Shape in the center. Resize the browser window to see the effect.
+
+Use the project and build steps from [Getting Started](getting-started.html). Replace its HTML and Dart files with the versions below.
 
 #### HTML Code ####
 
@@ -134,35 +137,34 @@ To understand the different StageScaleMode and StageAlign settings, it's best to
       </head>
       <body>
         <canvas id="stage"></canvas>
-        <script type="application/dart" src="test.dart"></script>
-        <script src="packages/browser/dart.js"></script>
+        <script defer src="main.dart.js"></script>
       </body>
     </html>
 
 #### Dart Code ####
 
-	import 'dart:html' as html;
-	import 'package:stagexl/stagexl.dart';
-	
-	void main() {
-	  var canvas = html.querySelector('#stage');
-	  var stage = new Stage(canvas, width: 800, height: 600);
-	  stage.scaleMode = StageScaleMode.EXACT_FIT;
-	  stage.align = StageAlign.NONE;
-	
-	  var renderLoop = new RenderLoop();
-	  renderLoop.addStage(stage);
-	
-	  var bitmapData = new BitmapData(800, 600, true, Color.Blue);
-	  var bitmap = new Bitmap(bitmapData);
-	  stage.addChild(bitmap);
-	
-	  var shape = new Shape();
-	  shape.graphics.ellipse(400, 300, 150, 150);
-	  shape.graphics.fillColor(Color.Red);
-	  stage.addChild(shape);
-	
-	  stage.onResize.listen((e) => print(stage.contentRectangle));
-	}
+    import 'package:web/web.dart' as web;
+    import 'package:stagexl/stagexl.dart';
+    
+    void main() {
+      var canvas = web.document.querySelector('#stage') as web.HTMLCanvasElement;
+      var stage = Stage(canvas, width: 800, height: 600);
+      stage.scaleMode = StageScaleMode.EXACT_FIT;
+      stage.align = StageAlign.NONE;
+    
+      var renderLoop = RenderLoop();
+      renderLoop.addStage(stage);
+    
+      var bitmapData = BitmapData(800, 600, Color.Blue);
+      var bitmap = Bitmap(bitmapData);
+      stage.addChild(bitmap);
+    
+      var shape = Shape();
+      shape.graphics.circle(400, 300, 75);
+      shape.graphics.fillColor(Color.Red);
+      stage.addChild(shape);
+    
+      stage.onResize.listen((e) => print(stage.contentRectangle));
+    }
 
 

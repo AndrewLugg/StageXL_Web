@@ -249,7 +249,7 @@
 	"sourceSize": {"w":150,"h":280}
 }],
 "meta": {
-	"app": "http://www.texturepacker.com",
+	"app": "https://www.texturepacker.com",
 	"version": "1.0",
 	"image": "walk.png",
 	"format": "RGBA8888",

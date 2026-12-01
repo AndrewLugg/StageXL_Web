@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>StageXL - Accessibility</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Use the StageXL accessibility branch to expose canvas controls to keyboards and screen readers.">
+    <meta name="author" content="" />
+	<link href="../assets/img/favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/stagexl.css" rel="stylesheet" />
+
+    <script type="text/javascript" src="../assets/prettify/run_prettify.js?lang=dart" defer="defer"></script>
+
+</head>
+<body>
+
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="navbar-inner">
+            <div class="container">
+                <a class="brand" href="../index.html"><strong>StageXL</strong></a>
+                <ul class="nav">
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            Showcase<b class="caret"></b>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li class="nav-header">Games</li>
+                            <li><a href="../games/escape/escape.html">&nbsp;Escape</a></li>
+                            <li><a href="../games/supersonic/supersonic.html">&nbsp;Supersonic</a></li>
+                            <li class="divider"></li>
+                            <li class="nav-header">Demos</li>
+                            <li><a href="../demos/performance.html">&nbsp;Performance</a></li>
+                            <li><a href="../demos/masking.html">&nbsp;Masking</a></li>
+                            <li><a href="../demos/flipbook.html">&nbsp;FlipBook</a></li>
+                            <li><a href="../demos/text.html">&nbsp;Text</a></li>
+                            <li><a href="../demos/filter.html">&nbsp;Filter</a></li>
+                            <li><a href="../demos/sound.html">&nbsp;Sound</a></li>
+                            <li><a href="../demos/tweener.html">&nbsp;Tweener</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            Runtimes<b class="caret"></b>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../runtimes/flash_professional.html">Flash Professional</a></li>
+                            <li><a href="../runtimes/texture_packer.html">Texture Packer</a></li>
+                            <li><a href="../runtimes/particle_emitter.html">Particle Emitter</a></li>
+                            <li><a href="../runtimes/flump.html">Flump</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            Documents<b class="caret"></b>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="../docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="../docs/accessibility.html">Accessibility</a></li>
+                            <li><a href="../docs/wiki-articles.html">Wiki Articles</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
+                            <li><a href="../docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
+                            <li><a href="../docs/transitions.html">Transition Functions</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            Help<b class="caret"></b>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../forum.html">Forum</a></li>
+                            <li><a href="../faq.html">FAQ</a></li>
+                            <li><a href="../about.html">About</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <main class="container" id="main">
+        <h1>Accessibility in StageXL</h1>
+        <p><strong>Branch preview.</strong> The APIs in this guide are on the StageXL
+        <a href="https://github.com/bp74/StageXL/tree/accessibility"><code>accessibility</code> branch</a>.
+        The website demos use the published StageXL 2.3.2 package.</p>
+
+        <h2 id="how-it-works">How it works</h2>
+        <p>When you opt in, StageXL mirrors accessible display objects into a native HTML tree alongside the canvas.
+        StageXL still draws the interface and handles pointer input. The browser can expose the corresponding names,
+        roles, and states to assistive technology. Keyboard focus follows the HTML controls, and a visible
+        outline shows the focused control over its canvas position.</p>
+        <p>Select an action with Tab or Shift+Tab and activate it with Enter or Space. The native control
+        sends a bubbling StageXL <code>MouseEvent.CLICK</code>, so the existing <code>onMouseClick</code> handler
+        can serve pointer, keyboard, and assistive-technology activation.</p>
+
+        <h2 id="get-started">Try the branch</h2>
+        <p>Start with the web project in <a href="getting-started.html">Getting Started</a>.
+        Replace its <code>stagexl</code> dependency with the Git revision below and keep its <code>web</code> dependency.
+        The pinned revision matches the examples on this page.</p>
+        <pre><code>dependencies:
+  stagexl:
+    git:
+      url: https://github.com/bp74/StageXL.git
+      ref: c66d64bd217e685865c33be4544fe29d17172dc1
+  web: ^1.1.1</code></pre>
+        <p>Run <code>dart pub get</code>. Set the canvas in <code>web/index.html</code> to
+        <code>&lt;canvas id="stage" width="360" height="240"&gt;&lt;/canvas&gt;</code>
+        and replace <code>web/main.dart</code> with this example.</p>
+        <pre class="prettyprint lang-dart" id="quick-start-example">import 'package:stagexl/stagexl.dart';
+import 'package:web/web.dart' as web;
+
+void main() {
+  final canvas = web.document.querySelector('#stage') as web.HTMLCanvasElement;
+  final stage = Stage(
+    canvas,
+    width: 360,
+    height: 240,
+    options: StageOptions()..accessibilityEnabled = true,
+  );
+  RenderLoop().addStage(stage);
+
+  final status = TextField('Activations: 0', TextFormat('Arial', 18, Color.Black))
+    ..x = 24
+    ..y = 24
+    ..width = 300
+    ..height = 30;
+  final button = makeButton('Count activation')
+    ..x = 24
+    ..y = 72;
+
+  var count = 0;
+  button.onMouseClick.listen((_) {
+    status.text = 'Activations: ${++count}';
+    stage.accessibility.announce(status.text);
+  });
+
+  stage
+    ..addChild(status)
+    ..addChild(button);
+}
+
+SimpleButton makeButton(String label) {
+  final artwork = Sprite();
+  artwork.graphics
+    ..rect(0, 0, 196, 42)
+    ..fillColor(Color.Navy);
+  artwork.addChild(
+    TextField(label, TextFormat('Arial', 16, Color.White))
+      ..x = 10
+      ..y = 10
+      ..width = 176
+      ..height = 24,
+  );
+  return SimpleButton(artwork, artwork, artwork, artwork)
+    ..accessibilityLabel = label;
+}</pre>
+        <p>Build and serve the app using the <a href="getting-started.html#javascript">JavaScript instructions</a>
+        or the <a href="getting-started.html#webassembly">WebAssembly instructions</a>. Tab to the button,
+        check for a focus outline, then use Enter, Space, and a pointer click. Each action should add one
+        to the visible count. With a screen reader running, check the button’s name and the count announcement.</p>
+
+        <h2 id="names-and-order">Names and reading order</h2>
+        <ul>
+            <li><code>SimpleButton</code> is accessible by default on an enabled stage. It can take
+            its name from text in its up state. Set <code>accessibilityLabel</code> for image-only buttons and
+            <code>accessibilityDescription</code> for additional context.</li>
+            <li>A dynamic <code>TextField</code> exposes its text without adding a tab stop.
+            To expose another object, set <code>accessible = true</code>, choose an <code>AccessibilityRole</code>,
+            and provide a label when the object has no useful text.</li>
+            <li>The tree follows display-list order by default. Set <code>accessibilityOrder</code> to change the
+            reading order among siblings. Lower values come first and unset values count as zero.
+            Use <code>accessible = false</code> to omit an object’s own node and
+            <code>accessibilityChildren = false</code> to omit its descendants.</li>
+        </ul>
+
+        <h2 id="text-editing">Editable text</h2>
+        <p>A <code>TextField</code> with <code>TextFieldType.INPUT</code> uses a native browser editor.
+        Give it a label even when the canvas already shows a prompt. The native editor synchronizes its value
+        and selection with the canvas field, and user edits dispatch a bubbling <code>Event.CHANGE</code>.
+        The field supports multiline editing, password masking, and input method composition.</p>
+        <pre class="prettyprint lang-dart">final answer = TextField()
+  ..type = TextFieldType.INPUT
+  ..accessibilityLabel = 'Your answer'
+  ..maxChars = 40
+  ..x = 24
+  ..y = 132
+  ..width = 296
+  ..height = 32
+  ..border = true;
+
+answer.addEventListener(Event.CHANGE, (_) {
+  // Update your application from answer.text.
+});
+stage.addChild(answer);</pre>
+
+        <h2 id="controls">Control states and groups</h2>
+        <p>Update the semantic state in the same handler that updates your app and its artwork.
+        <code>accessibilityDisabled</code> disables the native control and removes it from the tab order.
+        Use your application’s existing input guard to disable the pointer action as well.</p>
+        <table class="table table-bordered">
+            <thead><tr><th scope="col">Control</th><th scope="col">Role</th><th scope="col">State to update</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Toggle button</th><td><code>button</code></td><td><code>accessibilityPressed</code></td></tr>
+                <tr><th scope="row">Checkbox</th><td><code>checkbox</code></td><td><code>accessibilityChecked</code></td></tr>
+                <tr><th scope="row">Radio button</th><td><code>radio</code>, inside a <code>radioGroup</code></td><td><code>accessibilityChecked</code></td></tr>
+                <tr><th scope="row">List option</th><td><code>option</code>, inside a <code>listBox</code></td><td><code>accessibilitySelected</code></td></tr>
+            </tbody>
+        </table>
+        <p>Radio groups and list boxes each use one tab stop. Arrow keys, Home, and End move within the group.
+        Moving to another radio activates it so your handler can update the checked state.
+        In a list box, focus can move while selection stays put until the user activates an option.</p>
+
+        <h2 id="dialogs">Modal dialogs</h2>
+        <p>Give the visible dialog container <code>accessible = true</code>,
+        <code>accessibilityRole = AccessibilityRole.dialog</code>, and a label. Add it to the stage before calling
+        <code>stage.accessibility.openModal(dialog, initialFocus: cancelButton)</code>. StageXL restricts
+        interaction outside the dialog and keeps Tab and Shift+Tab inside it. Supply a visible way to dismiss
+        the dialog and call <code>stage.accessibility.closeModal(dialog)</code> from its handler.
+        When the opener is still available, StageXL restores focus to it.</p>
+
+        <h2 id="announcements">Announcements and cleanup</h2>
+        <p><code>stage.accessibility.announce(message)</code> sends a polite announcement for feedback such as a
+        score or a saved answer. Pass <code>assertive: true</code> for an urgent message that should interrupt
+        speech. Keep the same feedback visible in your app when users need to refer back to it.</p>
+        <p>Call <code>stage.dispose()</code> when removing a stage from your app. This releases its input listeners
+        and semantic HTML. For the branch’s expected behavior, see the
+        <a href="https://github.com/bp74/StageXL/blob/c66d64bd217e685865c33be4544fe29d17172dc1/test/display/accessibility_test.dart">StageXL accessibility tests</a>.</p>
+    </main>
+
+    <script type="text/javascript" src="../assets/js/jquery-1.9.1.min.js"></script>
+    <script type="text/javascript" src="../assets/js/bootstrap.min.js"></script>
+   
+
+    
+</body>
+</html>

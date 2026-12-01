@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -67,8 +67,10 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li><a href="../docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="../docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="../docs/accessibility.html">Accessibility</a></li>
                             <li><a href="../docs/wiki-articles.html">Wiki Articles</a></li>
-                            <li><a href="api/stagexl.html" target="_blank">API Reference</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                             <li><a href="../docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                             <li><a href="../docs/transitions.html">Transition Functions</a></li>
                         </ul>
@@ -100,26 +102,24 @@
         <h3>Learning StageXL</h3>
         <ul>
             <li><a href="wiki-articles.html?article=introduction">Introducing the core concepts of StageXL.</a></li>
+            <li><a href="accessibility.html">Accessibility on a StageXL stage (branch preview).</a></li>
             <li><a href="wiki-articles.html?article=juggler">Animate objects with the Juggler framework.</a></li>
             <li><a href="wiki-articles.html?article=graphics">Drawing vector shapes.</a></li>
-            <li>Playing sounds. (coming soon)</li>
         </ul>
 
         <hr/>
-        <h3>Tipps and Tricks</h3>
+        <h3>Tips and Tricks</h3>
           <ul>
               <li><a href="wiki-articles.html?article=stagescale">Scaling the Stage.</a></li>
-              <li>Caching display objects. (coming soon)</li>
-              <li>Multiple stage layers. (coming soon)</li>
-              <li>Using web fonts. (coming soon)</li>
+              <li><a href="wiki-articles.html?article=performance">Performance tips.</a></li>
           </ul>
       </div>
-      <div id="wikiContent" style="display:none;">
+      <div id="wikiContent" hidden>
 
         <a href="wiki-articles.html"><i class="icon-backward"></i> Back to overview</a>
         <br />
         <br />
-        <div id="wikiMarkdown" style="width:800px" class="markdown">
+        <div id="wikiMarkdown" style="max-width: 800px" class="markdown">
 
         </div>
         <br />
@@ -132,8 +132,10 @@
     <script type="text/javascript" src="../assets/js/jquery-1.9.1.min.js"></script>
     <script type="text/javascript" src="../assets/js/bootstrap.min.js"></script>
 
-    <script type="application/dart" src="../stagexl_docs.dart"></script>
-    <script type="text/javascript" src="../assets/js/dart.js"></script>
+    <script type="module">
+        import { runDart } from '../dart-loader.mjs';
+        runDart('stagexl_docs');
+    </script>
 
 </body>
 </html>

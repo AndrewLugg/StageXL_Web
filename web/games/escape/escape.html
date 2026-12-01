@@ -66,8 +66,10 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li><a href="../../docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="../../docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="../../docs/accessibility.html">Accessibility</a></li>
                             <li><a href="../../docs/wiki-articles.html">Wiki Articles</a></li>
-                            <li><a href="../../docs/api/stagexl.html" target="_blank">API Reference</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                             <li><a href="../../docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                             <li><a href="../../docs/transitions.html">Transition Functions</a></li>
                         </ul>
@@ -87,42 +89,25 @@
         </div>
     </div>
 
-    <div class="container">
+    <main class="container">
         <h1>Escape</h1>
-        <p>This game was developed with Flash/ActionScript and later ported to HTML5/Dart. The similarity between
-        ActionScript and Dart made it surprisingly easy to convert the as3-files to dart-files. The StageXL
-        library provided the Display List, the Sound classes as well as the Resource class as a replacement for the
-        embedded resources in the SWF file. Because of the similar languages and the compatible API the task was
-        accomplished in only 6 hours. The most surprising outcome was the performance of the game in HTML5 - the game
-        runs at smooth 60fps even on hardware where the Flash plugin is unable to deliver good performance.</p>
-        <p>Special thanks to <a href="http://www.funwin.com" target="_blank">www.funwin.com</a> for providing the
-        Flash source code and artwork of this game.</p>
-        <br />
+        <p>Click a chain link to rotate it. Connect at least three links of the same color in a row or column.</p>
+        <canvas id="stage" width="800" height="600" style="display: block; width: 100%; max-width: 800px; height: auto; aspect-ratio: 4 / 3" aria-label="Escape game">
+            This game requires a browser with canvas support.
+        </canvas>
+        <p>Original Flash source and artwork courtesy of Funwin.
+        <a href="https://github.com/bp74/StageXL_Samples/tree/8e50a5e95fafd580a87cdd77d74cb120e3486040/web/escape">Original StageXL sample</a> ·
+        <a href="../LICENSE.txt">License</a></p>
+    </main>
 
-        <div class="tabbable">
-            <ul class="nav nav-tabs">
-                <li class="active"><a href="#demoShow" data-toggle="tab"><strong>Game</strong></a></li>
-                <li><a href="#demoDart" data-toggle="tab">Source</a></li>
-            </ul>
-            <div class="tab-content">
-                <div class="tab-pane active" id="demoShow">
-				            <canvas id="stage" width="800" height="600"></canvas>
-				 	          <br/>
-                    <br/>
-				        </div>
-                <div class="tab-pane" id="demoDart">
-	                The source code for this game is available on github:<br />
-	                <a href="https://github.com/bp74/stagexl_escape" target="_blank">https://github.com/bp74/stagexl_escape</a>
-                </div>
-            </div>
-		</div>
-    </div>
+    <script type="module">
+        import { runDart } from '../../dart-loader.mjs';
+        runDart('games/escape/index');
+    </script>
 
-    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/jquery-1.9.1.min.js"></script>
     <script type="text/javascript" src="../../assets/js/bootstrap.min.js"></script>
 
-    <script type="application/dart" src="index.dart"></script>
-    <script type="text/javascript" src="../../assets/js/dart.js"></script>
 
 </body>
 </html>

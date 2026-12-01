@@ -289,8 +289,10 @@
                         class="caret"></b> </a>
                         <ul class="dropdown-menu">
                             <li><a href="../docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="../docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="../docs/accessibility.html">Accessibility</a></li>
                             <li><a href="../docs/wiki-articles.html">Wiki Articles</a></li>
-                            <li><a href="../docs/api/stagexl.html" target="_blank">API Reference</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                             <li><a href="../docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                             <li><a href="../docs/transitions.html">Transition Functions</a></li>
                         </ul>
@@ -311,12 +313,7 @@
     </div>
     <div class="container">
         <h1>Particle Emitter</h1>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
-           incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-           exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-           irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-           pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
-           deserunt mollit anim id est laborum.</p>
+        <p>Adjust the particle settings and drag on the canvas to move the emitter. Use the JSON tab to copy the current configuration.</p>
         <br />
 
         <div class="row">
@@ -424,7 +421,9 @@
     <input type="hidden" id="particleEmitterJson" />
     <input type="hidden" id="particleEmitterBackground" />        
 
-    <script type="application/dart" src="../stagexl_runtimes.dart"></script>
-    <script type="text/javascript" src="../assets/js/dart.js"></script>
+    <script type="module">
+        import { runDart } from '../dart-loader.mjs';
+        runDart('stagexl_runtimes');
+    </script>
 </body>
 </html>

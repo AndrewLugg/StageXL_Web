@@ -1,30 +1,17 @@
-library stagexl_docs;
+library;
 
-import 'dart:html' as html;
+import 'dart:js_interop';
+
+import 'package:http/http.dart' as http;
+import 'package:markdown/markdown.dart' as markdown;
 import 'package:stagexl/stagexl.dart';
-import 'markdown.dart';
+import 'package:web/web.dart' as web;
 
 part 'docs/transitions.dart';
 part 'docs/wiki.dart';
 
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-
-var canvas = html.querySelector("#stage");
-var stage= (canvas != null) ? new Stage(canvas, webGL: true) : null;
-var renderLoop = new RenderLoop();
-var resourceManager = new ResourceManager();
-
 void mainTransitions() {
-  BitmapData.defaultLoadOptions.webp = true;
-  Stage.autoHiDpi = false;
-
-  var transititionTypeDemo = new TransititionTypeDemo();
-  var transitionDiv = transititionTypeDemo.getTransitionDiv();
-  html.querySelector("#transitions").children.add(transitionDiv);
-}
-
-void mainWiki() {
-  var wiki = new Wiki();
-  wiki.updatePage();
+  web.document
+      .querySelector('#transitions')!
+      .appendChild(TransitionDemo().getTransitionDiv());
 }

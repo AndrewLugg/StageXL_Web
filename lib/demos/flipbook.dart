@@ -1,14 +1,14 @@
-part of stagexl_demos;
+part of '../stagexl_demos.dart';
 
 class FlipBookDemo extends DisplayObjectContainer {
-
-  Random _random = new Random();
-  TextureAtlas _textureAtlas = resourceManager.getTextureAtlas('walkTextureAtlas');
+  Random _random = Random();
+  TextureAtlas _textureAtlas = resourceManager.getTextureAtlas(
+    'walkTextureAtlas',
+  );
   Juggler _juggler = stage.juggler;
-  List _bitmapDatas;
+  late final List<BitmapData> _bitmapDatas;
 
   FlipBookDemo() {
-
     // Get all the 'walk' bitmapDatas in the texture atlas
     // and start the first walking man.
 
@@ -17,11 +17,10 @@ class FlipBookDemo extends DisplayObjectContainer {
   }
 
   _startWalkingMan() {
-
     // Create a flip book with the list of bitmapDatas.
 
     var scale = _random.nextDouble();
-    var flipBook = new FlipBook(_bitmapDatas, 30)
+    var flipBook = FlipBook(_bitmapDatas, 30)
       ..x = -128
       ..y = 20.0 + 180.0 * scale
       ..scaleX = 0.5 + 0.5 * scale
@@ -33,7 +32,7 @@ class FlipBookDemo extends DisplayObjectContainer {
 
     // Add a tween to make the man walk from the left to the right.
 
-    _juggler.tween(flipBook, 5.0 + (1.0 - scale) * 5.0, TransitionFunction.linear)
+    _juggler.addTween(flipBook, 5.0 + (1.0 - scale) * 5.0, Transition.linear)
       ..animate.x.to(940.0)
       ..onComplete = () {
         flipBook.removeFromParent();
@@ -44,4 +43,3 @@ class FlipBookDemo extends DisplayObjectContainer {
     _juggler.delayCall(_startWalkingMan, 0.2);
   }
 }
-

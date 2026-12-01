@@ -62,8 +62,10 @@
                         class="caret"></b> </a>
                         <ul class="dropdown-menu">
                             <li><a href="../docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="../docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="../docs/accessibility.html">Accessibility</a></li>
                             <li><a href="../docs/wiki-articles.html">Wiki Articles</a></li>
-                            <li><a href="../docs/api/stagexl.html" target="_blank">API Reference</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                             <li><a href="../docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                             <li><a href="../docs/transitions.html">Transition Functions</a></li>
                         </ul>
@@ -85,19 +87,13 @@
     <div class="container">
         <h1>
             Masking</h1>
-        <p>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
-            incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-            exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-            irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-            pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
-            deserunt mollit anim id est laborum.</p>
+        <p>Try rectangular, circular, and custom polygon masks on a group of rotating sprites.</p>
         <br />
         <div class="tabbable">
             <ul class="nav nav-tabs">
                 <li class="active"><a href="#demoShow" data-toggle="tab"><strong>Demo</strong></a></li>
-                <li><a href="#sourceMain" data-toggle="tab">main.dart</a></li>
-                <li><a href="#sourceDemo" data-toggle="tab">masking_demo.dart</a></li>
+                <li><a href="#sourceMain" data-toggle="tab">Setup</a></li>
+                <li><a href="#sourceDemo" data-toggle="tab">masking.dart</a></li>
             </ul>
 
             <div class="tab-content">
@@ -124,97 +120,11 @@
                     </canvas>
                 </div>
                 <div class="tab-pane" id="sourceMain">
-                  <pre class="prettyprint lang-dart" style="border:1px solid #ccc; padding: 10px 10px 10px 10px;">
-library demo;
-
-import &apos;dart:math&apos;;
-import &apos;dart:html&apos; as html;
-import &apos;package:stagexl/stagexl.dart&apos;;
-
-part &apos;masking_demo.dart&apos;;
-
-Stage stage = new Stage(html.querySelector(&apos;#stage&apos;), webGL: true);
-RenderLoop renderLoop = new RenderLoop();
-ResourceManager resourceManager = new ResourceManager();
-
-void main() {
-     
-  renderLoop.addStage(stage);
-  
-  resourceManager 
-    ..addBitmapData(&apos;flower1&apos;, &apos;images/Flower1.png&apos;)
-    ..addBitmapData(&apos;flower2&apos;, &apos;images/Flower2.png&apos;)
-    ..addBitmapData(&apos;flower3&apos;, &apos;images/Flower3.png&apos;);
-       
-  resourceManager.load()
-    .then((_) =&gt; stage.addChild(new MaskingDemo()))
-    .catchError((e) =&gt; print(e));
-}
-</pre>
+                  <pre class="prettyprint lang-dart" data-dart-source="web/stagexl_demos.dart"></pre>
+                    <pre class="prettyprint lang-dart" data-dart-source="lib/stagexl_demos.dart"></pre>
                 </div>
                 <div class="tab-pane" id="sourceDemo">
-                  <pre class="prettyprint lang-dart" style="border:1px solid #ccc; padding: 10px 10px 10px 10px;">
-part of demo;
-
-class MaskingDemo extends DisplayObjectContainer {
-
-  Juggler _juggler = stage.juggler;
-  Random _random = new Random();
-
-  MaskingDemo() {
-
-    // build a field of flowers
-
-    var flowerField = new Sprite()
-      ..pivotX = 470
-      ..pivotY = 250
-      ..x = 470
-      ..y = 250
-      ..addTo(this);
-
-    for(int i = 0; i &lt; 150; i++) {
-      var f = 1 + _random.nextInt(3);
-      var bitmapData = resourceManager.getBitmapData(&apos;flower$f&apos;);
-      var bitmap = new Bitmap(bitmapData)
-        ..pivotX = 64
-        ..pivotY = 64
-        ..x = 64 + _random.nextInt(940 - 128)
-        ..y = 64 + _random.nextInt(500 - 128)
-        ..addTo(flowerField);
-
-      _juggler.tween(bitmap, 600, TransitionFunction.linear)
-        ..animate.rotation.to(PI * 60.0);
-    }
-
-    // define three different masks
-
-    var starPath = new List&lt;Point&gt;();
-
-    for(int i = 0; i &lt; 6; i++) {
-      num a1 = (i * 60) * PI / 180;
-      num a2 = (i * 60 + 30) * PI / 180;
-      starPath.add(new Point(470 + 200 * cos(a1), 250 + 200 * sin(a1)));
-      starPath.add(new Point(470 + 100 * cos(a2), 250 + 100 * sin(a2)));
-    }
-
-    var rectangleMask = new Mask.rectangle(100, 100, 740, 300);
-    var circleMask = new Mask.circle(470, 250, 200);
-    var customMask = new Mask.custom(starPath);
-
-    // add html-button event listeners
-
-    html.querySelector(&apos;#mask-none&apos;).onClick.listen((e) =&gt; flowerField.mask = null);
-    html.querySelector(&apos;#mask-rectangle&apos;).onClick.listen((e) =&gt; flowerField.mask = rectangleMask);
-    html.querySelector(&apos;#mask-circle&apos;).onClick.listen((e) =&gt; flowerField.mask = circleMask);
-    html.querySelector(&apos;#mask-custom&apos;).onClick.listen((e) =&gt; flowerField.mask = customMask);
-    html.querySelector(&apos;#mask-spin&apos;).onClick.listen((e) {
-      _juggler.tween(flowerField, 2.0, TransitionFunction.easeInOutBack)
-        ..animate.rotation.to(PI * 4.0)
-        ..onComplete = () => flowerField.rotation = 0.0;
-    });
-  }
-}
-</pre>
+                  <pre class="prettyprint lang-dart" data-dart-source="lib/demos/masking.dart"></pre>
                 </div>
             </div>
         </div>
@@ -223,7 +133,9 @@ class MaskingDemo extends DisplayObjectContainer {
     <script type="text/javascript" src="../assets/js/jquery-1.9.1.min.js"></script>
     <script type="text/javascript" src="../assets/js/bootstrap.min.js"></script>
 
-    <script type="application/dart" src="../stagexl_demos.dart"></script>
-    <script type="text/javascript" src="../assets/js/dart.js"></script>
+    <script type="module">
+        import { runDart } from '../dart-loader.mjs';
+        runDart('stagexl_demos');
+    </script>
 </body>
 </html>

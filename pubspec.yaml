@@ -1,9 +1,13 @@
 name: stagexl_web
-description: The website for the dartflash library.
+description: The StageXL documentation and interactive demo website.
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
 dependencies:
-  browser: any
-  stagexl_flump: any
-  stagexl_particle: any
-#dependency_overrides:
-  #stagexl_particle:
-    #path: D:\GitHub\bp74\StageXL_Particle
+  http: ^1.6.0
+  markdown: ^7.3.1
+  stagexl: ^2.3.2
+  stagexl_particle: ^1.2.0
+  web: ^1.1.1

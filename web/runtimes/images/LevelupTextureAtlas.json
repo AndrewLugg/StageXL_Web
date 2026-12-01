@@ -57,7 +57,7 @@
 	"sourceSize": {"w":61,"h":80}
 }],
 "meta": {
-	"app": "http://www.texturepacker.com",
+	"app": "https://www.texturepacker.com",
 	"version": "1.0",
 	"image": "LevelupTextureAtlas.png",
 	"format": "RGBA8888",

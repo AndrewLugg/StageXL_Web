@@ -1,109 +1,111 @@
-part of stagexl_docs;
+part of '../stagexl_docs.dart';
 
-class TransititionTypeDemo {
+class TransitionDemo {
+  static const _transitionFunctions = <(String, TransitionFunction)>[
+    ('linear', Transition.linear),
+    ('sine', Transition.sine),
+    ('cosine', Transition.cosine),
+    ('random', Transition.random),
 
-  final List _transitionFunctions = [
+    ('easeInQuadratic', Transition.easeInQuadratic),
+    ('easeOutQuadratic', Transition.easeOutQuadratic),
+    ('easeInOutQuadratic', Transition.easeInOutQuadratic),
+    ('easeOutInQuadratic', Transition.easeOutInQuadratic),
 
-    { "name": "linear", "transition": TransitionFunction.linear },
-    { "name": "sine", "transition": TransitionFunction.sine },
-    { "name": "cosine", "transition": TransitionFunction.cosine },
-    { "name": "random", "transition": TransitionFunction.random },
+    ('easeInCubic', Transition.easeInCubic),
+    ('easeOutCubic', Transition.easeOutCubic),
+    ('easeInOutCubic', Transition.easeInOutCubic),
+    ('easeOutInCubic', Transition.easeOutInCubic),
 
-    { "name": "easeInQuadratic", "transition": TransitionFunction.easeInQuadratic },
-    { "name": "easeOutQuadratic", "transition": TransitionFunction.easeOutQuadratic },
-    { "name": "easeInOutQuadratic", "transition": TransitionFunction.easeInOutQuadratic },
-    { "name": "easeOutInQuadratic", "transition": TransitionFunction.easeOutInQuadratic },
+    ('easeInQuartic', Transition.easeInQuartic),
+    ('easeOutQuartic', Transition.easeOutQuartic),
+    ('easeInOutQuartic', Transition.easeInOutQuartic),
+    ('easeOutInQuartic', Transition.easeOutInQuartic),
 
-    { "name": "easeInCubic", "transition": TransitionFunction.easeInCubic },
-    { "name": "easeOutCubic", "transition": TransitionFunction.easeOutCubic },
-    { "name": "easeInOutCubic", "transition": TransitionFunction.easeInOutCubic },
-    { "name": "easeOutInCubic", "transition": TransitionFunction.easeOutInCubic },
+    ('easeInQuintic', Transition.easeInQuintic),
+    ('easeOutQuintic', Transition.easeOutQuintic),
+    ('easeInOutQuintic', Transition.easeInOutQuintic),
+    ('easeOutInQuintic', Transition.easeOutInQuintic),
 
-    { "name": "easeInQuartic", "transition": TransitionFunction.easeInQuartic },
-    { "name": "easeOutQuartic", "transition": TransitionFunction.easeOutQuartic },
-    { "name": "easeInOutQuartic", "transition": TransitionFunction.easeInOutQuartic },
-    { "name": "easeOutInQuartic", "transition": TransitionFunction.easeOutInQuartic },
+    ('easeInCircular', Transition.easeInCircular),
+    ('easeOutCircular', Transition.easeOutCircular),
+    ('easeInOutCircular', Transition.easeInOutCircular),
+    ('easeOutInCircular', Transition.easeOutInCircular),
 
-    { "name": "easeInQuintic", "transition": TransitionFunction.easeInQuintic },
-    { "name": "easeOutQuintic", "transition": TransitionFunction.easeOutQuintic },
-    { "name": "easeInOutQuintic", "transition": TransitionFunction.easeInOutQuintic },
-    { "name": "easeOutInQuintic", "transition": TransitionFunction.easeOutInQuintic },
+    ('easeInSine', Transition.easeInSine),
+    ('easeOutSine', Transition.easeOutSine),
+    ('easeInOutSine', Transition.easeInOutSine),
+    ('easeOutInSine', Transition.easeOutInSine),
 
-    { "name": "easeInCircular", "transition": TransitionFunction.easeInCircular },
-    { "name": "easeOutCircular", "transition": TransitionFunction.easeOutCircular },
-    { "name": "easeInOutCircular", "transition": TransitionFunction.easeInOutCircular },
-    { "name": "easeOutInCircular", "transition": TransitionFunction.easeOutInCircular },
+    ('easeInExponential', Transition.easeInExponential),
+    ('easeOutExponential', Transition.easeOutExponential),
+    ('easeInOutExponential', Transition.easeInOutExponential),
+    ('easeOutInExponential', Transition.easeOutInExponential),
 
-    { "name": "easeInSine", "transition": TransitionFunction.easeInSine },
-    { "name": "easeOutSine", "transition": TransitionFunction.easeOutSine },
-    { "name": "easeInOutSine", "transition": TransitionFunction.easeInOutSine },
-    { "name": "easeOutInSine", "transition": TransitionFunction.easeOutInSine },
+    ('easeInBack', Transition.easeInBack),
+    ('easeOutBack', Transition.easeOutBack),
+    ('easeInOutBack', Transition.easeInOutBack),
+    ('easeOutInBack', Transition.easeOutInBack),
 
-    { "name": "easeInExponential", "transition": TransitionFunction.easeInExponential },
-    { "name": "easeOutExponential", "transition": TransitionFunction.easeOutExponential },
-    { "name": "easeInOutExponential", "transition": TransitionFunction.easeInOutExponential },
-    { "name": "easeOutInExponential", "transition": TransitionFunction.easeOutInExponential },
+    ('easeInElastic', Transition.easeInElastic),
+    ('easeOutElastic', Transition.easeOutElastic),
+    ('easeInOutElastic', Transition.easeInOutElastic),
+    ('easeOutInElastic', Transition.easeOutInElastic),
 
-    { "name": "easeInBack", "transition": TransitionFunction.easeInBack },
-    { "name": "easeOutBack", "transition": TransitionFunction.easeOutBack },
-    { "name": "easeInOutBack", "transition": TransitionFunction.easeInOutBack },
-    { "name": "easeOutInBack", "transition": TransitionFunction.easeOutInBack },
-
-    { "name": "easeInElastic", "transition": TransitionFunction.easeInElastic },
-    { "name": "easeOutElastic", "transition": TransitionFunction.easeOutElastic },
-    { "name": "easeInOutElastic", "transition": TransitionFunction.easeInOutElastic },
-    { "name": "easeOutInElastic", "transition": TransitionFunction.easeOutInElastic },
-
-    { "name": "easeInBounce", "transition": TransitionFunction.easeInBounce },
-    { "name": "easeOutBounce", "transition": TransitionFunction.easeOutBounce },
-    { "name": "easeInOutBounce", "transition": TransitionFunction.easeInOutBounce },
-    { "name": "easeOutInBounce", "transition": TransitionFunction.easeOutInBounce },
+    ('easeInBounce', Transition.easeInBounce),
+    ('easeOutBounce', Transition.easeOutBounce),
+    ('easeInOutBounce', Transition.easeInOutBounce),
+    ('easeOutInBounce', Transition.easeOutInBounce),
   ];
 
-  html.DivElement getTransitionDiv() {
+  web.HTMLDivElement getTransitionDiv() {
+    var transitionDivElement = web.HTMLDivElement();
 
-    var transitionDivElement = new html.DivElement();
+    for (int i = 0; i < _transitionFunctions.length ~/ 4; i++) {
+      var rowDiv = web.HTMLDivElement();
+      rowDiv.classList.add("row");
+      transitionDivElement.appendChild(rowDiv);
 
-    for(int i = 0; i < _transitionFunctions.length / 4; i++) {
-
-      var rowDiv = new html.DivElement();
-      rowDiv.classes.add("row");
-      transitionDivElement.children.add(rowDiv);
-
-      for(int j = 0; j < 4; j++) {
-
-        var name = _transitionFunctions[i * 4 + j]["name"];
-        var transition = _transitionFunctions[i * 4 + j]["transition"];
+      for (int j = 0; j < 4; j++) {
+        final (name, transition) = _transitionFunctions[i * 4 + j];
 
         var cellDiv = _drawTransition(name, transition);
-        cellDiv.id = "cell";
-        rowDiv.children.add(cellDiv);
+        rowDiv.appendChild(cellDiv);
       }
     }
 
     return transitionDivElement;
   }
 
-  html.DivElement _drawTransition(String name, num transitionFunction(num ratio)) {
-
-    var div = new html.DivElement();
-    div.classes.add("span3");
+  web.HTMLDivElement _drawTransition(
+    String name,
+    TransitionFunction transitionFunction,
+  ) {
+    var div = web.HTMLDivElement();
+    div.classList.add("span3");
     div.style.height = "130px";
 
-    var canvasElement = new html.CanvasElement(width:200, height:140);
+    var canvasElement = web.HTMLCanvasElement()
+      ..width = 200
+      ..height = 140;
     canvasElement.style.position = "absolute";
     canvasElement.style.zIndex = "1";
-    div.children.add(canvasElement);
+    div.appendChild(canvasElement);
 
-    var headline = new html.DivElement();
-    headline.text = name;
+    var headline = web.HTMLDivElement();
+    headline.textContent = name;
     headline.style.position = "relative";
     headline.style.zIndex = "2";
     headline.style.top = "6px";
-    div.children.add(headline);
+    div.appendChild(headline);
 
-    var stage = new Stage(canvasElement);
-    var shape = new Shape();
+    var stage = Stage(
+      canvasElement,
+      width: 200,
+      height: 140,
+      options: StageOptions()..renderEngine = RenderEngine.Canvas2D,
+    );
+    var shape = Shape();
     var graphics = shape.graphics;
 
     graphics.beginPath();
@@ -119,7 +121,7 @@ class TransititionTypeDemo {
     graphics.beginPath();
     graphics.moveTo(0.5, 109.5);
 
-    for(int i = 0; i <= 199; i++) {
+    for (int i = 0; i <= 199; i++) {
       var ratio = i / 199.0;
       var x = 0.5 + ratio * 199.0;
       var y = 109.5 - 79.0 * transitionFunction(ratio);
@@ -129,9 +131,8 @@ class TransititionTypeDemo {
     graphics.strokeColor(0xFF0000FF, 2);
 
     stage.addChild(shape);
-    stage.materialize(0,0);
+    stage.materialize(0, 0);
 
     return div;
   }
 }
-

@@ -10,7 +10,6 @@
     <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
     <link href="assets/css/stagexl.css" rel="stylesheet" />
 
-    <script type="text/javascript" src="../assets/prettify/run_prettify.js?lang=dart" defer="defer"></script>
     <script type="text/javascript" src="assets/js/jquery-1.9.1.min.js"></script>
     <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
 
@@ -79,8 +78,10 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li><a href="docs/getting-started.html">Getting Started</a></li>
+                            <li><a href="docs/getting-started.html#webassembly">WebAssembly</a></li>
+                            <li><a href="docs/accessibility.html">Accessibility</a></li>
                             <li><a href="docs/wiki-articles.html">Wiki Articles</a></li>
-                            <li><a href="docs/api/stagexl.html" target="_blank">API Reference</a></li>
+                            <li><a href="https://pub.dev/documentation/stagexl/latest/stagexl/" target="_blank">API Reference</a></li>
                             <li><a href="docs/actionscript-dart.html">ActionScript&nbsp;<i class="icon-hand-right"></i>&nbsp;Dart</a></li>
                             <li><a href="docs/transitions.html">Transition Functions</a></li>
                         </ul>
@@ -101,23 +102,14 @@
         </div>
     </div>
 
-    <div class="container" >
-
-      <iframe id="forum_embed"
-         src="javascript:void(0)"
-         scrolling="no"
-         frameborder="0"
-         width="940"
-         height="700">
-      </iframe>
-    </div>
-
-    <script type="text/javascript">
-      document.getElementById('forum_embed').src =
-         'https://groups.google.com/forum/embed/?place=forum/stagexl'
-         + '&showsearch=true&showpopout=true&showtabs=false&hideforumtitle=true'
-         + '&hl=en&parenturl=' + encodeURIComponent(window.location.href);
-    </script>
+    <main class="container">
+        <h1>StageXL community</h1>
+        <ul>
+            <li><a href="https://groups.google.com/g/stagexl">StageXL discussion archive</a></li>
+            <li><a href="https://github.com/bp74/StageXL/issues">Report a StageXL bug or request a feature</a></li>
+            <li><a href="https://stackoverflow.com/questions/tagged/stagexl">Browse StageXL questions on Stack Overflow</a></li>
+        </ul>
+    </main>
 
 </body>
 </html>

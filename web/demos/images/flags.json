@@ -185,7 +185,7 @@
 	"sourceSize": {"w":48,"h":36}
 }],
 "meta": {
-	"app": "http://www.texturepacker.com",
+	"app": "https://www.texturepacker.com",
 	"version": "1.0",
 	"image": "flags.png",
 	"format": "RGBA8888",
